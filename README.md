@@ -95,3 +95,11 @@ Dann <http://localhost:8000> öffnen. (`.htaccess` wird dabei nicht ausgewertet.
 - [ ] Förderdetails zu Altersvorsorgedepot und Frühstart-Rente mit dem verabschiedeten Gesetz abgleichen
 - [ ] Brevo einrichten und eine Testanmeldung durchspielen
 - [ ] Startplan-PDF erstellen (Inhalte siehe Guide-Box auf der Startseite)
+
+## Kinderdepot-Startplan (PDF)
+
+- Quelle: `guide/startplan.html` (Texte und Layout hier ändern)
+- PDF neu erzeugen (auf deinem Rechner oder hier, braucht Node + Playwright):
+  `node guide/build.js` → schreibt `public/downloads/depotzwerge-kinderdepot-startplan.pdf`
+- Download-Link für die Brevo-Mail: `https://depotzwerge.de/downloads/depotzwerge-kinderdepot-startplan.pdf`
+- Vor dem Versand `[DEIN NAME], [ADRESSE], [E-MAIL]` auf der letzten Seite ersetzen.

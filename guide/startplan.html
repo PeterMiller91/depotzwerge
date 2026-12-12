@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Der Kinderdepot-Startplan – Depotzwerge</title>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../public/assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Nunito"; src: url("../public/assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+@page { size: A4; margin: 0; }
+:root { --cream:#FFF7EC; --ink:#1E2B24; --soft:#3B4A42; --muted:#5C6A62; --green:#2F6B4F; --green-dark:#1E4A36; --mint:#E3F1E8; --red:#C23B22; --red-soft:#FCE3D6; --gold:#F2B33D; --gold-soft:#FDF0D2; --gold-ink:#8A5A00; --line:#EADFCC; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Nunito", sans-serif; color: var(--soft); font-size: 10.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 18mm 18mm 20mm; position: relative; overflow: hidden; background: var(--cream); page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+h1, h2, h3, .f { font-family: "Fredoka", sans-serif; color: var(--ink); margin: 0; line-height: 1.15; }
+h1 { font-size: 34pt; font-weight: 700; }
+h2 { font-size: 23pt; font-weight: 700; margin-bottom: 4mm; }
+h3 { font-size: 13.5pt; font-weight: 600; margin-bottom: 1.5mm; }
+p { margin: 0 0 3mm; }
+strong { color: var(--ink); }
+a { color: var(--green); font-weight: 800; text-decoration: none; }
+.eyebrow { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 9.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 2mm; }
+.lead { font-size: 12pt; color: var(--soft); max-width: 160mm; }
+.small { font-size: 8.6pt; color: var(--muted); }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.5mm; }
+.foot b { font-family: "Fredoka", sans-serif; color: var(--green); font-weight: 600; }
+.card { background: #fff; border-radius: 5mm; padding: 5mm 6mm; margin-bottom: 4mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+.tag { display: inline-block; font-size: 8pt; font-weight: 800; padding: .6mm 2.5mm; border-radius: 10mm; background: var(--mint); color: var(--green-dark); margin-bottom: 2mm; }
+.tag.red { background: var(--red-soft); color: var(--red); }
+.tag.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.big { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 26pt; color: var(--green); line-height: 1; }
+/* CTA */
+.cta { display: flex; gap: 5mm; align-items: center; border-radius: 5mm; padding: 5mm 6mm; margin: 4mm 0; background: var(--green); color: #fff; }
+.cta h3 { color: #fff; }
+.cta p { margin: 0; color: #E3F1E8; }
+.cta .btn { flex: none; background: var(--gold); color: var(--ink); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 11pt; padding: 2.8mm 5mm; border-radius: 10mm; white-space: nowrap; }
+.cta.gold { background: var(--gold-soft); border: 1.2mm solid var(--gold); }
+.cta.gold h3 { color: var(--ink); } .cta.gold p { color: var(--soft); }
+.cta.gold .btn { background: var(--red); color: #fff; }
+.cta .ico { flex: none; width: 15mm; height: 15mm; }
+.cta .body { flex: 1; }
+/* Lists */
+ul.check, ol.steps { list-style: none; padding: 0; margin: 0 0 3mm; }
+ul.check li { position: relative; padding-left: 7mm; margin-bottom: 2mm; }
+ul.check li::before { content: ""; position: absolute; left: 0; top: .9mm; width: 4.2mm; height: 4.2mm; border-radius: 1.2mm; border: .5mm solid var(--green); background: #fff; }
+ol.steps { counter-reset: s; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 11mm; margin-bottom: 3.2mm; min-height: 8mm; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -.4mm; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--red); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+.time { display: inline-block; font-size: 8pt; font-weight: 800; color: var(--gold-ink); background: var(--gold-soft); border-radius: 10mm; padding: .2mm 2.2mm; margin-left: 1.5mm; vertical-align: 1px; }
+/* Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 4mm; overflow: hidden; font-size: 9.8pt; }
+th, td { padding: 2.6mm 3.5mm; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--green); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 10pt; }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.hl { background: var(--mint); font-weight: 800; color: var(--green-dark); }
+.note { background: var(--gold-soft); border-left: 1.5mm solid var(--gold); border-radius: 2mm; padding: 3mm 4mm; font-size: 9.6pt; margin: 3mm 0; }
+.note.red { background: var(--red-soft); border-color: var(--red); }
+/* Cover */
+.cover { background: linear-gradient(180deg, #FDF0D2 0%, #FFF7EC 55%); text-align: center; padding-top: 22mm; }
+.cover .logo { display: inline-flex; align-items: center; gap: 3mm; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 17pt; color: var(--green-dark); }
+.cover .logo img { width: 12mm; }
+.cover h1 { font-size: 40pt; margin: 9mm 0 4mm; }
+.cover h1 span { color: var(--red); }
+.cover .sub { font-size: 14pt; max-width: 140mm; margin: 0 auto; }
+.cover .hero { width: 125mm; margin: 9mm auto 4mm; display: block; }
+.cover .pills { display: flex; justify-content: center; gap: 3mm; flex-wrap: wrap; }
+.cover .pills span { background: #fff; border-radius: 10mm; padding: 1.6mm 4.5mm; font-weight: 800; color: var(--green-dark); font-size: 10pt; }
+.cover .stand { position: absolute; left: 0; right: 0; bottom: 12mm; font-size: 9pt; color: var(--muted); }
+.toc { counter-reset: t; list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px dashed var(--line); font-weight: 700; color: var(--ink); }
+.toc li span:first-child { color: var(--red); font-family: "Fredoka", sans-serif; width: 7mm; }
+.toc li span:last-child { margin-left: auto; color: var(--muted); font-weight: 600; }
+.lex dt { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--gold-ink); font-size: 11.5pt; }
+.lex dd { margin: 0 0 2.6mm; }
+.mist { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; margin-bottom: 3.4mm; }
+.mist .num { width: 11mm; height: 11mm; border-radius: 3mm; background: var(--red); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 15pt; display: flex; align-items: center; justify-content: center; }
+.mist p { margin: 0; }
+.mist .fix { color: var(--green-dark); font-weight: 700; }
+.age { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px dashed var(--line); }
+.age b { font-family: "Fredoka", sans-serif; color: var(--green); font-weight: 600; }
+.sign { font-family: "Fredoka", sans-serif; font-size: 13pt; color: var(--green-dark); }
+</style>
+</head>
+<body>
+
+<!-- 1 Cover -->
+<section class="page cover">
+  <div class="logo"><img src="../public/assets/img/logo.svg" alt="">Depotzwerge</div>
+  <h1>Der <span>Kinderdepot</span>-Startplan</h1>
+  <p class="sub">In 20 Minuten zum Depot für euer Kind – auch wenn ihr noch nie etwas mit Aktien zu tun hattet.</p>
+  <img class="hero" src="../public/assets/img/zwerge.svg" alt="">
+  <div class="pills"><span>✓ Schritt für Schritt</span><span>✓ Kosten-Check</span><span>✓ Förder-Wecker</span></div>
+  <p class="stand">Stand: Dezember 2026 · depotzwerge.de · Keine Anlageberatung</p>
+</section>
+
+<!-- 2 Willkommen -->
+<section class="page">
+  <p class="eyebrow">Hallo, liebe Eltern!</p>
+  <h2>Schön, dass ihr da seid.</h2>
+  <p class="lead">Ihr wollt eurem Kind einen guten Start ins Leben schenken – für den Führerschein, die Ausbildung oder die erste eigene Wohnung. Genau dabei hilft euch dieser Startplan. Ohne Fachchinesisch, ohne Verkaufsgespräch.</p>
+  <p>Das Wichtigste vorab: <strong>Ihr müsst keine Börsenprofis sein.</strong> Ihr braucht nur einen ruhigen Abend, eure Ausweise und ungefähr 20 Minuten. Den Rest erklären wir euch hier Schritt für Schritt.</p>
+
+  <div class="card">
+    <h3>Das steckt in eurem Startplan</h3>
+    <ol class="toc">
+      <li><span>1</span>Warum heute der beste Tag zum Starten ist<span>S. 3</span></li>
+      <li><span>2</span>Drei Wege, einfach erklärt – plus Zwergen-Wörterbuch<span>S. 4</span></li>
+      <li><span>3</span>Was aus kleinen Beträgen werden kann<span>S. 5</span></li>
+      <li><span>4</span>Vorbereitung: Das legt ihr euch bereit<span>S. 6</span></li>
+      <li><span>5</span>Der Kosten-Check: 5 Fragen<span>S. 7</span></li>
+      <li><span>6</span>Die 20-Minuten-Anleitung, Klick für Klick<span>S. 8</span></li>
+      <li><span>7</span>Auf wessen Namen? Die große Namensfrage<span>S. 9</span></li>
+      <li><span>8</span>Die 5 häufigsten Fehler junger Eltern<span>S. 10</span></li>
+      <li><span>9</span>Wenn die Börse wackelt – und wie ihr mit eurem Kind über Geld sprecht<span>S. 11</span></li>
+      <li><span>10</span>Bonus: Der Förder-Wecker<span>S. 12</span></li>
+      <li><span>11</span>Eure Checkliste zum Abhaken<span>S. 13</span></li>
+    </ol>
+  </div>
+
+  <div class="cta gold">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><rect x="11" y="12" width="18" height="17" rx="3" fill="#fff"/><rect x="11" y="12" width="18" height="5" rx="2" fill="#C23B22"/><path d="M15 23l3 3 6-6" stroke="#2F6B4F" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div class="body">
+      <h3>Euer erster Schritt: Tragt euch 20 Minuten ein.</h3>
+      <p>Nehmt jetzt euer Handy und blockt euch einen Abend in dieser Woche. Am besten, wenn die Kleinen schlafen. Was im Kalender steht, wird erledigt.</p>
+    </div>
+  </div>
+  <p class="sign">Viel Freude beim Lesen – eure Depotzwerge</p>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 2</span></div>
+</section>
+
+<!-- 3 Warum heute -->
+<section class="page">
+  <p class="eyebrow">Kapitel 1</p>
+  <h2>Warum heute der beste Tag zum Starten ist</h2>
+  <p class="lead">Beim Sparen für Kinder gibt es eine Zutat, die wichtiger ist als jeder Geldbetrag: <strong>Zeit.</strong></p>
+  <p>Das liegt am Zinseszins. Euer Geld verdient Geld – und dieses Geld verdient wieder Geld. Wie ein Schneeball, der beim Rollen immer größer wird. Je früher er losrollt, desto größer ist er am Ende.</p>
+
+  <div class="grid3">
+    <div class="card"><span class="tag">Ab der Geburt</span><div class="big">8.730 €</div><p class="small">eingezahlt: 5.400 €</p></div>
+    <div class="card"><span class="tag gold">Ab 3 Jahren</span><div class="big">6.682 €</div><p class="small">eingezahlt: 4.500 €</p></div>
+    <div class="card"><span class="tag red">Ab 6 Jahren</span><div class="big">4.919 €</div><p class="small">eingezahlt: 3.600 €</p></div>
+  </div>
+  <p class="small">25 € im Monat, Wert zum 18. Geburtstag. Annahme: 5 % Wertentwicklung pro Jahr, ohne Kosten und Steuern. Keine Garantie.*</p>
+
+  <div class="note"><strong>Seht ihr den Unterschied?</strong> Wer erst mit 6 Jahren startet, zahlt nur 1.800 € weniger ein – hat am Ende aber rund <strong>3.800 € weniger</strong>. Jedes Jahr Warten kostet bei 25 € im Monat rund <strong>700 €</strong>.</div>
+
+  <h3>„Sollen wir nicht lieber bis 2027 warten?“</h3>
+  <p>Diese Frage hören wir oft. Unsere ehrliche Antwort: <strong>Lieber nicht.</strong> Das neue Altersvorsorgedepot ist für eure eigene Rente gedacht. Und die geplante Frühstart-Rente beginnt erst mit dem 6. Geburtstag. Ein Depot für euer Kind könnt ihr dagegen heute anlegen. Die Förderung vom Staat kommt später einfach noch obendrauf – ihr verpasst also nichts.</p>
+
+  <div class="cta">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><rect x="10" y="22" width="5" height="8" rx="1" fill="#fff"/><rect x="17.5" y="17" width="5" height="13" rx="1" fill="#fff"/><rect x="25" y="11" width="5" height="19" rx="1" fill="#fff"/></svg>
+    <div class="body"><h3>Rechnet es für euer Kind aus</h3><p>Mit eurem Betrag, eurem Startalter und – für Zahlenfans – dem Expertenmodus.</p></div>
+    <a class="btn" href="https://depotzwerge.de/#rechner">Zum Rechner →</a>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 3</span></div>
+</section>
+
+<!-- 4 Drei Wege -->
+<section class="page">
+  <p class="eyebrow">Kapitel 2</p>
+  <h2>Drei Wege, einfach erklärt</h2>
+  <p class="lead">Ab 2027 will der Staat das Sparen fürs Alter neu regeln. Das klingt kompliziert – ist es aber nicht. Für Familien gibt es drei Wege.</p>
+
+  <div class="card"><span class="tag gold">Für euch Eltern · ab 2027 (geplant)</span><h3>Das Altersvorsorgedepot</h3><p>Ein neues Spar-Depot für eure <strong>eigene</strong> Rente, das der Staat mit Zuschüssen fördert. Es soll die alte Riester-Rente ablösen. Für jedes Kind soll es extra Geld obendrauf geben. Gut für euch – aber kein Depot für euer Kind.</p></div>
+  <div class="card"><span class="tag">Für euer Kind · ab 2027 (geplant)</span><h3>Die Frühstart-Rente</h3><p>Der Staat will jedem Kind vom 6. bis zum 18. Geburtstag jeden Monat <strong>10 €</strong> in ein eigenes Depot legen. Daraus können bis 18 rund <strong>2.000 €</strong> werden.*</p></div>
+  <div class="card" style="border:1mm solid var(--green)"><span class="tag red">Für euer Kind · schon heute</span><h3>Das eigene Kinderdepot ← darum geht’s in diesem Startplan</h3><p>Ihr legt jeden Monat einen kleinen Betrag für euer Kind zur Seite – am besten ab der Geburt. Dafür müsst ihr auf kein Gesetz warten. Und ihr entscheidet selbst, wofür das Geld später da ist.</p></div>
+
+  <div class="card" style="background:var(--gold-soft)">
+    <h3>Das Zwergen-Wörterbuch</h3>
+    <dl class="lex grid2" style="margin:2mm 0 0">
+      <div><dt>Depot</dt><dd>Wie ein Sparkonto – nur dass darin keine Euro liegen, sondern kleine Anteile an Firmen.</dd>
+      <dt>ETF</dt><dd>Ein Korb mit Anteilen an hunderten Firmen auf der ganzen Welt. Läuft es bei einer schlecht, fangen die anderen das auf.</dd>
+      <dt>Zinseszins</dt><dd>Euer Geld verdient Geld – und dieses Geld verdient wieder Geld.</dd></div>
+      <div><dt>Sparplan</dt><dd>Ein Dauerauftrag fürs Depot: Jeden Monat wird automatisch ein fester Betrag angelegt.</dd>
+      <dt>Laufende Kosten (TER)</dt><dd>Was ein ETF pro Jahr kostet, in Prozent. Je kleiner, desto besser.</dd>
+      <dt>Thesaurierend</dt><dd>Gewinne werden automatisch wieder angelegt – der Schneeball rollt von allein weiter.</dd></div>
+    </dl>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 4 · *Stand 12/2026, Gesetze noch nicht beschlossen</span></div>
+</section>
+
+<!-- 5 Beträge -->
+<section class="page">
+  <p class="eyebrow">Kapitel 3</p>
+  <h2>Was aus kleinen Beträgen werden kann</h2>
+  <p class="lead">Ihr müsst nicht viel sparen. Ihr müsst nur anfangen. Hier seht ihr, was aus verschiedenen Monatsbeträgen bis zum 18. Geburtstag werden kann.*</p>
+  <table>
+    <tr><th>Im Monat</th><th class="n">Start ab Geburt</th><th class="n">Start mit 3</th><th class="n">Start mit 6</th><th class="n">Ab Geburt, liegen gelassen bis 67</th></tr>
+    <tr><td><strong>10 €</strong></td><td class="n hl">3.492 €</td><td class="n">2.673 €</td><td class="n">1.968 €</td><td class="n">38.138 €</td></tr>
+    <tr><td><strong>25 €</strong></td><td class="n hl">8.730 €</td><td class="n">6.682 €</td><td class="n">4.919 €</td><td class="n">95.344 €</td></tr>
+    <tr><td><strong>50 €</strong></td><td class="n hl">17.460 €</td><td class="n">13.364 €</td><td class="n">9.838 €</td><td class="n">190.688 €</td></tr>
+    <tr><td><strong>100 €</strong></td><td class="n hl">34.920 €</td><td class="n">26.729 €</td><td class="n">19.676 €</td><td class="n">381.375 €</td></tr>
+  </table>
+  <p class="small" style="margin-top:2mm">*Annahme: 5 % Wertentwicklung pro Jahr, ohne Kosten, Steuern und Inflation. Das ist ein Rechenbeispiel, keine Garantie. Die Werte können auch deutlich niedriger ausfallen.</p>
+
+  <div class="grid2" style="margin-top:5mm">
+    <div class="card"><span class="tag gold">Tipp: Oma &amp; Opa</span><h3>Geldgeschenke wirken doppelt</h3><p>500 € zur Geburt oder Taufe, direkt ins Depot gelegt, können bis 18 rund <strong>1.222 €</strong> werden – und bis 67 rund <strong>13.350 €</strong>.* Ein Geschenk, das mitwächst.</p></div>
+    <div class="card"><span class="tag">Kindergeld-Idee</span><h3>Kleiner Teil, große Wirkung</h3><p>Viele Eltern legen einen kleinen Teil des Kindergelds an – etwa 25 €. Der Rest bleibt für den Alltag. So merkt ihr es kaum im Geldbeutel.</p></div>
+  </div>
+
+  <div class="cta gold">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#C23B22"/><path d="M12 22l6-6 6 6M18 16v12M26 13h3v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="body"><h3>Teilt das mit Oma und Opa</h3><p>Großeltern fragen oft: „Was können wir dem Kind schenken?“ Schickt ihnen diese Seite oder den Link zu unserem Rechner – dann wird aus dem nächsten Geburtstagsgeld ein Polster fürs Leben.</p></div>
+    <a class="btn" href="https://depotzwerge.de/#rechner">depotzwerge.de</a>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 5</span></div>
+</section>
+
+<!-- 6 Vorbereitung -->
+<section class="page">
+  <p class="eyebrow">Kapitel 4</p>
+  <h2>Vorbereitung: Das legt ihr euch bereit</h2>
+  <p class="lead">Mit diesen Unterlagen auf dem Tisch geht die Eröffnung in einem Rutsch. Hakt ab, was ihr schon habt.</p>
+  <div class="grid2">
+    <div class="card"><h3>Für euch Eltern</h3><ul class="check">
+      <li>Personalausweis oder Reisepass – <strong>von beiden Elternteilen</strong>, wenn ihr das Sorgerecht gemeinsam habt</li>
+      <li>Eure eigene Steuer-ID (steht z. B. auf dem Lohnsteuerbescheid)</li>
+      <li>Ein Smartphone mit Kamera für die Video- oder Online-Identifizierung</li>
+      <li>Euer Girokonto (IBAN), von dem der Sparplan abgebucht wird</li>
+    </ul></div>
+    <div class="card"><h3>Für euer Kind</h3><ul class="check">
+      <li>Geburtsurkunde (manche Anbieter wollen ein Foto davon)</li>
+      <li>Steuer-ID eures Kindes – die kam kurz nach der Geburt per Post vom Bundeszentralamt für Steuern</li>
+      <li>Ggf. ein Kinder-Girokonto, falls der Anbieter eins verlangt</li>
+    </ul>
+    <div class="note" style="margin-bottom:0"><strong>Steuer-ID verlegt?</strong> Kein Problem: Ihr könnt sie beim Bundeszentralamt für Steuern online neu anfordern. Das dauert ein paar Tage.</div></div>
+  </div>
+
+  <h3 style="margin-top:3mm">Welcher Anbieter passt zu euch?</h3>
+  <p>Ein Kinderdepot gibt es bei vielen Online-Banken und Neobrokern. Diese drei Dinge sind uns am wichtigsten:</p>
+  <ol class="steps">
+    <li><strong>Niedrige Kosten.</strong> Kein Depot-Entgelt und kostenlose Sparpläne. Mehr dazu im Kosten-Check auf der nächsten Seite.</li>
+    <li><strong>Sparpläne ab kleinen Beträgen.</strong> Ideal sind Sparpläne ab 1 bis 25 € im Monat.</li>
+    <li><strong>Einfache Eröffnung online.</strong> Am besten komplett per App oder Browser, ohne Papierkram.</li>
+  </ol>
+  <div class="note red"><strong>Lieber Finger weg:</strong> Ausbildungsversicherungen und Bank-Fonds mit Ausgabeaufschlag. Sie klingen sicher, kosten aber oft so viel, dass vom Zinseszins kaum etwas übrig bleibt.</div>
+  <div class="cta">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><path d="M11 14h18v11H19l-5 4v-4h-3z" fill="#fff"/></svg>
+    <div class="body"><h3>Unsicher, welcher Anbieter passt?</h3><p>Antwortet einfach auf die E-Mail, mit der dieser Startplan kam. Wir helfen euch persönlich – ohne Verkaufsgespräch.</p></div>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 6</span></div>
+</section>
+
+<!-- 7 Kosten-Check -->
+<section class="page">
+  <p class="eyebrow">Kapitel 5</p>
+  <h2>Der Kosten-Check: 5 Fragen</h2>
+  <p class="lead">Kosten sind der heimliche Dieb im Depot. Mit diesen fünf Fragen erkennt ihr teure Angebote sofort. Stellt sie jedem Anbieter – die Antworten findet ihr im Preis- und Leistungsverzeichnis.</p>
+  <ol class="steps">
+    <li><strong>Kostet das Depot selbst etwas?</strong><br>Gute Antwort: Nein, 0 € pro Jahr.</li>
+    <li><strong>Kostet jede Sparplan-Ausführung etwas?</strong><br>Gute Antwort: Nein, oder höchstens ein paar Cent. Bei 25 € im Monat fressen 1,50 € Gebühr sonst 6 % eurer Einzahlung.</li>
+    <li><strong>Wie hoch sind die laufenden Kosten (TER) des ETFs?</strong><br>Gute Antwort: etwa 0,1 bis 0,3 % pro Jahr.</li>
+    <li><strong>Gibt es einen Ausgabeaufschlag?</strong><br>Gute Antwort: Nein. Bei Bank-Fonds sind 3 bis 5 % pro Einzahlung leider üblich.</li>
+    <li><strong>Was kostet es, das Depot später umzuziehen oder auf euer Kind zu übertragen?</strong><br>Gute Antwort: Nichts. Ein Depotübertrag ist in Deutschland meist kostenlos – fragt trotzdem nach.</li>
+  </ol>
+
+  <h3>Warum schon 1 % so viel ausmacht</h3>
+  <table>
+    <tr><th>25 € im Monat ab Geburt</th><th class="n">Kosten pro Jahr</th><th class="n">Mit 18</th><th class="n">Bis 67 liegen gelassen</th></tr>
+    <tr><td>Ohne Kosten (Rechenbeispiel)</td><td class="n">0 %</td><td class="n">8.730 €</td><td class="n">95.344 €</td></tr>
+    <tr><td>Günstiger ETF</td><td class="n">0,2 %</td><td class="n hl">8.553 €</td><td class="n hl">85.083 €</td></tr>
+    <tr><td>Teurer Fonds</td><td class="n">1,5 %</td><td class="n">7.508 €</td><td class="n">40.512 €</td></tr>
+  </table>
+  <p class="small" style="margin-top:2mm">Annahme: 5 % Wertentwicklung vor Kosten, ohne Steuern. Keine Garantie.</p>
+  <div class="note">Mit 1,5 % Kosten bleibt bis 67 <strong>weniger als die Hälfte</strong> übrig. Die Kosten sind die einzige Stellschraube, die ihr sicher in der Hand habt.</div>
+  <div class="cta gold">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2F6B4F"/><circle cx="18" cy="18" r="6" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M23 23l6 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="body"><h3>Probiert es selbst aus</h3><p>Im Rechner auf depotzwerge.de könnt ihr im Expertenmodus eure eigenen Kosten eintragen und seht sofort den Unterschied.</p></div>
+    <a class="btn" href="https://depotzwerge.de/#rechner">Kosten testen →</a>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 7</span></div>
+</section>
+
+<!-- 8 Anleitung -->
+<section class="page">
+  <p class="eyebrow">Kapitel 6</p>
+  <h2>Die 20-Minuten-Anleitung</h2>
+  <p class="lead">So läuft die Eröffnung bei fast allen Online-Anbietern ab. Die Knöpfe heißen überall etwas anders – die Schritte sind dieselben.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Teil A: Depot anlegen <span class="time">ca. 20 Min.</span></h3>
+      <ol class="steps">
+        <li>Beim Anbieter „Kinderdepot“ oder „Junior-Depot“ wählen. <span class="time">2 Min.</span></li>
+        <li>Eure Daten als Eltern eingeben – bei gemeinsamem Sorgerecht beide. <span class="time">5 Min.</span></li>
+        <li>Die Daten eures Kindes eintragen, inklusive Steuer-ID. <span class="time">3 Min.</span></li>
+        <li>Per Video oder App ausweisen. Der zweite Elternteil bekommt oft einen eigenen Link. <span class="time">6 Min.</span></li>
+        <li>Euer Girokonto als Referenzkonto angeben und alles bestätigen. <span class="time">4 Min.</span></li>
+      </ol>
+      <p class="small">Danach dauert es meist ein paar Tage, bis die Zugangsdaten kommen.</p>
+    </div>
+    <div class="card">
+      <h3>Teil B: Sparplan starten <span class="time">ca. 5 Min.</span></h3>
+      <ol class="steps">
+        <li>Einen ETF suchen. Darauf achtet ihr:
+          <ul class="check" style="margin-top:2mm">
+            <li><strong>Weltweit</strong> gestreut (z. B. „World“ oder „All World“ im Namen)</li>
+            <li>Laufende Kosten (TER) <strong>unter 0,3 %</strong></li>
+            <li><strong>Thesaurierend</strong> – Gewinne werden automatisch neu angelegt</li>
+            <li>Groß und bekannt: Fondsvolumen über 500 Mio. €</li>
+          </ul></li>
+        <li>Betrag festlegen – lieber klein anfangen und später erhöhen.</li>
+        <li>Ausführungstag wählen: kurz nach dem Kindergeld, z. B. der 15.</li>
+        <li>Bestätigen. Fertig! Ab jetzt läuft alles automatisch.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note">Wir nennen bewusst keinen bestimmten ETF. Mit den vier Merkmalen oben findet ihr bei jedem Anbieter in wenigen Minuten einen passenden – meist über die Suche oder Filter in der App.</div>
+  <div class="cta">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><path d="M12 20l5 5 11-11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="body"><h3>Geschafft? Sagt uns Bescheid!</h3><p>Antwortet auf unsere E-Mail mit einem kurzen „Fertig!“. Wir freuen uns mit euch – und wenn irgendwo etwas hakt, helfen wir euch beim nächsten Schritt.</p></div>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 8</span></div>
+</section>
+
+<!-- 9 Namensfrage -->
+<section class="page">
+  <p class="eyebrow">Kapitel 7</p>
+  <h2>Auf wessen Namen? Die große Namensfrage</h2>
+  <p class="lead">Ihr könnt das Depot auf euer Kind anlegen oder auf euch selbst – und das Geld nur gedanklich für euer Kind reservieren. Beides ist in Ordnung. Hier der Vergleich auf einen Blick:</p>
+  <table>
+    <tr><th style="width:26%"></th><th>Depot auf das Kind</th><th>Depot auf euch Eltern</th></tr>
+    <tr><td><strong>Wem gehört das Geld?</strong></td><td>Eurem Kind. Es ist ein Geschenk, das ihr nicht einfach zurücknehmen dürft.</td><td>Euch. Ihr bleibt flexibel, falls ihr das Geld doch selbst braucht.</td></tr>
+    <tr><td><strong>Steuern</strong></td><td class="hl">Meist sehr günstig: Euer Kind hat eigene Freibeträge. Mit einer Nichtveranlagungs-Bescheinigung (NV) bleiben Erträge oft komplett steuerfrei.</td><td>Erträge zählen zu euren. Über eurem Sparerpauschbetrag (1.000 € pro Person) fällt Steuer an.</td></tr>
+    <tr><td><strong>Kindergeld</strong></td><td>In der Regel kein Problem.</td><td>Kein Einfluss.</td></tr>
+    <tr><td><strong>BAföG</strong></td><td>Das Depot zählt zum Vermögen des Kindes. Bis zu einem Freibetrag (derzeit 15.000 € unter 30 Jahren) ist das unschädlich.</td><td class="hl">Zählt nicht zum Vermögen des Kindes.</td></tr>
+    <tr><td><strong>Krankenversicherung</strong></td><td>Erst bei größeren Erträgen relevant: Sie können die kostenlose Familienversicherung gefährden.</td><td>Kein Einfluss.</td></tr>
+    <tr><td><strong>Mit 18 Jahren</strong></td><td>Euer Kind entscheidet allein, was mit dem Geld passiert.</td><td class="hl">Ihr entscheidet gemeinsam mit eurem Kind, wann und wofür.</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:4mm">
+    <div class="card"><h3>Passt eher zu euch, wenn …</h3><p><strong>Kind:</strong> ihr das Geld ganz bewusst verschenken wollt und Steuern sparen möchtet.</p><p style="margin:0"><strong>Eltern:</strong> ihr flexibel bleiben wollt oder schon größere Beträge plant.</p></div>
+    <div class="card"><h3>Unser Zwergen-Tipp</h3><p style="margin:0">Unsicher? Startet ruhig erst einmal. Die Namensfrage solltet ihr zwar vor der Eröffnung klären – aber sie ist kein Grund, monatelang zu warten. Beide Wege sind viel besser als gar nicht zu sparen.</p></div>
+  </div>
+  <p class="small">Stand Dezember 2026. Das ist eine allgemeine Übersicht, keine Steuer- oder Rechtsberatung. Freibeträge und Grenzen ändern sich regelmäßig. Bei größeren Beträgen fragt am besten eine Steuerberatung.</p>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 9</span></div>
+</section>
+
+<!-- 10 Fehler -->
+<section class="page">
+  <p class="eyebrow">Kapitel 8</p>
+  <h2>Die 5 häufigsten Fehler junger Eltern</h2>
+  <p class="lead">Die gute Nachricht: Alle fünf lassen sich ganz leicht vermeiden.</p>
+  <div class="mist"><div class="num">1</div><div><h3>Auf den perfekten Moment warten</h3><p>„Erst wenn die Reform da ist.“ „Erst wenn die Kurse fallen.“ Den perfekten Moment gibt es nicht – aber jedes Jahr Warten kostet bei 25 € im Monat rund 700 €.</p><p class="fix">→ So geht’s besser: Klein anfangen, heute.</p></div></div>
+  <div class="mist"><div class="num">2</div><div><h3>Zu teure Produkte kaufen</h3><p>Ausbildungsversicherungen, Bank-Fonds mit Ausgabeaufschlag, Depots mit Jahresgebühr. Sie wirken sicher, kosten aber über die Jahre tausende Euro.</p><p class="fix">→ So geht’s besser: Kosten-Check auf Seite 7.</p></div></div>
+  <div class="mist"><div class="num">3</div><div><h3>Bei schlechten Nachrichten verkaufen</h3><p>Fällt die Börse, wollen viele schnell raus – und machen so aus einem Buchverlust einen echten Verlust.</p><p class="fix">→ So geht’s besser: Sparplan einfach weiterlaufen lassen. Ihr kauft dann sogar günstiger ein.</p></div></div>
+  <div class="mist"><div class="num">4</div><div><h3>Alles auf eine Karte setzen</h3><p>Einzelne Aktien, eine Branche, ein Land oder ein „Geheimtipp“ von Bekannten. Das kann gut gehen – aber auch richtig schiefgehen.</p><p class="fix">→ So geht’s besser: Ein breit gestreuter, weltweiter ETF.</p></div></div>
+  <div class="mist"><div class="num">5</div><div><h3>Keinen Plan für den 18. Geburtstag haben</h3><p>Liegt das Depot auf dem Namen des Kindes, kann es mit 18 frei darüber verfügen. Wer nie über Geld gesprochen hat, erlebt dann manchmal Überraschungen.</p><p class="fix">→ So geht’s besser: Früh und altersgerecht über Geld reden (nächste Seite).</p></div></div>
+  <div class="cta gold">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#C23B22"/><path d="M12 22l6-6 6 6M18 16v12M26 13h3v3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="body"><h3>Kennt ihr Eltern, die gerade zögern?</h3><p>Schickt ihnen depotzwerge.de. Den Startplan bekommen sie dort kostenlos – und ihr erspart ihnen vielleicht ein paar teure Fehler.</p></div>
+    <a class="btn" href="https://depotzwerge.de/">Link teilen →</a>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 10</span></div>
+</section>
+
+<!-- 11 Börse + Geldgespräche -->
+<section class="page">
+  <p class="eyebrow">Kapitel 9</p>
+  <h2>Wenn die Börse wackelt</h2>
+  <p>Ehrlich gesagt: Das wird passieren. Manchmal ist das Depot eine Zeit lang deutlich weniger wert – auch mal 30 % oder mehr. Das fühlt sich nicht schön an. Aber euer Kind hat einen riesigen Vorteil: <strong>viele Jahre Zeit.</strong> In der Vergangenheit haben sich weltweite ETFs nach solchen Einbrüchen meist wieder erholt. Eine Garantie gibt es trotzdem nicht.</p>
+  <div class="grid3">
+    <div class="card"><h3>Weitersparen</h3><p style="margin:0">Der Sparplan läuft einfach weiter. Bei niedrigen Kursen bekommt ihr für denselben Betrag mehr Anteile.</p></div>
+    <div class="card"><h3>Nicht ständig schauen</h3><p style="margin:0">Einmal im Jahr reicht – zum Beispiel am Geburtstag eures Kindes.</p></div>
+    <div class="card"><h3>Kurz vorher umschichten</h3><p style="margin:0">Wird das Geld bald gebraucht, etwa 3 bis 5 Jahre vorher, schrittweise in sicherere Anlagen umziehen.</p></div>
+  </div>
+  <p class="small">Legt nur Geld an, das ihr in den nächsten Jahren nicht braucht. Ein Notgroschen auf dem Tagesgeldkonto kommt immer zuerst.</p>
+
+  <h2 style="margin-top:6mm">Mit eurem Kind über Geld sprechen</h2>
+  <p>Das Depot ist mehr als Geld – es ist eine Chance, eurem Kind zu zeigen, wie Sparen funktioniert. So könnt ihr es altersgerecht angehen:</p>
+  <div class="card" style="padding-top:2mm;padding-bottom:2mm">
+    <div class="age"><b>3–6 Jahre</b><span>Spardose und Geduld üben: „Wenn wir warten, wird es mehr.“ Münzen zählen macht Spaß!</span></div>
+    <div class="age"><b>6–10 Jahre</b><span>Erstes Taschengeld. Zeigt eurem Kind, dass es auch ein „Zwergen-Depot“ hat, in dem Geld wächst.</span></div>
+    <div class="age"><b>10–14 Jahre</b><span>Gemeinsam einmal im Jahr ins Depot schauen: Was ist dazugekommen? Was ist ein ETF?</span></div>
+    <div class="age" style="border:0"><b>14–18 Jahre</b><span>Mitentscheiden lassen: Sparrate, Ziele, Pläne für den 18. Geburtstag. So wird aus dem Depot echtes Wissen fürs Leben.</span></div>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 11</span></div>
+</section>
+
+<!-- 12 Förder-Wecker -->
+<section class="page">
+  <p class="eyebrow">Bonus</p>
+  <h2>Der Förder-Wecker</h2>
+  <p class="lead">Ihr habt euch für den Startplan eingetragen – damit ist euer Förder-Wecker schon aktiv. Wir schreiben euch, sobald sich bei der staatlichen Förderung etwas tut. So verpasst ihr keinen Euro, der eurem Kind zusteht.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">Geplant ab 2027</span><h3>Frühstart-Rente</h3><p style="margin:0">10 € im Monat vom Staat für jedes Kind vom 6. bis 18. Geburtstag. Wie genau das Geld angelegt wird und ob ihr dafür etwas tun müsst, ist noch offen.</p></div>
+    <div class="card"><span class="tag gold">Geplant ab 2027</span><h3>Altersvorsorgedepot</h3><p style="margin:0">Ein gefördertes Depot für eure eigene Rente, mit Zulagen für jedes Kind. Die Details stehen noch nicht fest.</p></div>
+  </div>
+  <h3 style="margin-top:2mm">Das bekommt ihr vom Förder-Wecker</h3>
+  <ul class="check">
+    <li>Eine kurze E-Mail, sobald die Gesetze beschlossen sind – mit dem, was sich für euch ändert</li>
+    <li>Eine Erinnerung, wenn ihr etwas beantragen oder einrichten müsst</li>
+    <li>Kein Spam, keine Werbe-Flut. Abmelden geht jederzeit mit einem Klick.</li>
+  </ul>
+  <div class="cta">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><path d="M20 10a7 7 0 0 0-7 7v5l-2 3h18l-2-3v-5a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="20" cy="29" r="2.4" fill="#fff"/></svg>
+    <div class="body"><h3>Damit der Wecker euch auch erreicht</h3><p>Speichert unsere Absenderadresse in eurem Adressbuch. Dann landen unsere Nachrichten nicht im Spam-Ordner – und ihr verpasst den Start der Förderung nicht.</p></div>
+  </div>
+  <div class="note"><strong>Wichtig:</strong> Wartet mit dem Kinderdepot nicht auf die Förderung. Was ihr heute anlegt, hat bis 2027 schon Zeit zum Wachsen – und die Förderung kommt später einfach dazu.</div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 12</span></div>
+</section>
+
+<!-- 13 Checkliste -->
+<section class="page">
+  <p class="eyebrow">Kapitel 11</p>
+  <h2>Eure Checkliste zum Abhaken</h2>
+  <p class="lead">Druckt diese Seite aus und hängt sie an den Kühlschrank. Jedes Häkchen bringt euer Kind seinem Polster näher.</p>
+  <div class="grid2">
+    <div class="card"><h3>Heute</h3><ul class="check">
+      <li>20 Minuten im Kalender eintragen</li>
+      <li>Ausweise, Geburtsurkunde und Steuer-IDs bereitlegen</li>
+      <li>Namensfrage klären: Depot auf Kind oder Eltern?</li>
+      <li>Monatsbetrag festlegen (Tipp: mit 25 € starten)</li>
+    </ul></div>
+    <div class="card"><h3>Am Depot-Abend</h3><ul class="check">
+      <li>Anbieter mit dem Kosten-Check prüfen</li>
+      <li>Kinderdepot eröffnen und ausweisen</li>
+      <li>Weltweiten, günstigen ETF auswählen</li>
+      <li>Sparplan einrichten und bestätigen</li>
+    </ul></div>
+    <div class="card"><h3>In den nächsten Wochen</h3><ul class="check">
+      <li>Zugangsdaten aktivieren, ersten Sparplan prüfen</li>
+      <li>Oma und Opa vom Depot erzählen</li>
+      <li>Ggf. NV-Bescheinigung für euer Kind beantragen</li>
+      <li>Absender der Depotzwerge im Adressbuch speichern</li>
+    </ul></div>
+    <div class="card"><h3>Einmal im Jahr</h3><ul class="check">
+      <li>Zum Geburtstag gemeinsam ins Depot schauen</li>
+      <li>Sparrate erhöhen, wenn es passt</li>
+      <li>Förder-Wecker-Mails lesen und umsetzen</li>
+      <li>Ab etwa 13 Jahren: über Ziele mit 18 sprechen</li>
+    </ul></div>
+  </div>
+  <div class="cta gold">
+    <img class="ico" src="../public/assets/img/logo.svg" alt="">
+    <div class="body"><h3>Fragen? Wir sind für euch da.</h3><p>Antwortet einfach auf unsere E-Mail – wir erklären euch alles persönlich. Und wenn ihr den Startplan hilfreich fandet: Erzählt anderen Eltern von depotzwerge.de.</p></div>
+    <a class="btn" href="https://depotzwerge.de/">depotzwerge.de</a>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 13</span></div>
+</section>
+
+<!-- 14 Rechtliches -->
+<section class="page">
+  <p class="eyebrow">Zum Schluss</p>
+  <h2>Ihr habt es fast geschafft!</h2>
+  <p class="lead">Ihr wisst jetzt mehr über Kinderdepots als die meisten Eltern. Jetzt fehlt nur noch ein ruhiger Abend und 20 Minuten. Euer Kind wird es euch eines Tages danken.</p>
+  <div class="cta">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B33D"/><rect x="10" y="22" width="5" height="8" rx="1" fill="#fff"/><rect x="17.5" y="17" width="5" height="13" rx="1" fill="#fff"/><rect x="25" y="11" width="5" height="19" rx="1" fill="#fff"/></svg>
+    <div class="body"><h3>Noch einmal nachrechnen?</h3><p>Der Rechner auf depotzwerge.de zeigt euch in Sekunden, was aus eurem Betrag werden kann.</p></div>
+    <a class="btn" href="https://depotzwerge.de/#rechner">Zum Rechner →</a>
+  </div>
+  <img src="../public/assets/img/zwerge.svg" alt="" style="width:70mm;display:block;margin:6mm auto">
+
+  <div class="card" style="font-size:8.6pt;line-height:1.45">
+    <h3 style="font-size:11pt">Wichtige Hinweise</h3>
+    <p><strong>Keine Anlageberatung.</strong> Dieser Startplan dient der allgemeinen Information und ersetzt keine individuelle Anlage-, Steuer- oder Rechtsberatung. Er ist keine Empfehlung, bestimmte Finanzprodukte zu kaufen oder zu verkaufen.</p>
+    <p><strong>Risiko.</strong> Geldanlagen in Wertpapieren und ETFs sind mit Risiken verbunden. Der Wert kann schwanken und auch deutlich fallen; ein Verlust des eingesetzten Geldes ist möglich. Wertentwicklungen der Vergangenheit sind kein verlässlicher Hinweis auf die Zukunft.</p>
+    <p><strong>Rechenbeispiele.</strong> Alle Beispielrechnungen gehen von 5 % Wertentwicklung pro Jahr aus, monatlich verzinst, ohne Kosten (wenn nicht anders angegeben), Steuern und Inflation. Sie sind keine Prognose und keine Garantie.</p>
+    <p><strong>Förderung.</strong> Altersvorsorgedepot und Frühstart-Rente sind Stand Dezember 2026 geplant, aber noch nicht gesetzlich beschlossen. Details können sich ändern.</p>
+    <p style="margin:0"><strong>Herausgeber:</strong> [DEIN NAME], [ADRESSE], [E-MAIL] · depotzwerge.de · Stand: Dezember 2026</p>
+  </div>
+  <div class="foot"><b>depotzwerge.de</b><span>Seite 14</span></div>
+</section>
+
+</body>
+</html>
