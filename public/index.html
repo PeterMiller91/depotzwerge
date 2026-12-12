@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Depotzwerge – Altersvorsorgedepot &amp; Kinderdepot einfach erklärt</title>
   <meta name="description" content="Alle reden übers Altersvorsorgedepot. Depotzwerge zeigt jungen Familien, wie sie jetzt ein Depot für ihre Kinder starten – verständlich, ehrlich, ohne Fachchinesisch.">
   <link rel="canonical" href="https://depotzwerge.de/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#2F6B4F">
+  <meta name="theme-color" content="#FFF7EC">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Depotzwerge – Kleine Zwerge, großes Polster">
   <meta property="og:description" content="Altersvorsorgedepot, Frühstart-Rente und Kinderdepot einfach erklärt – mit Zinseszins-Rechner und Gratis-Guide.">
@@ -16,6 +16,7 @@
   <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/boot.js"></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -37,24 +38,114 @@
 <main id="inhalt">
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="wrap">
+      <div class="hero-art">
+      <svg class="scene" viewBox="0 0 440 420" width="440" height="420" role="img" aria-labelledby="scene-title">
+        <title id="scene-title">Ein bärtiger Papa-Zwerg hält seinen kleinen Zwerg an der Hand, der Kleine winkt mit einer Euro-Münze, daneben wächst ein Pflänzchen aus einem Münzstapel</title>
+        <defs>
+        <radialGradient id="dzBg" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#F3FAF5"/><stop offset="1" stop-color="#CFE6D7"/></radialGradient>
+        <radialGradient id="dzSkin" cx="0.38" cy="0.32" r="0.72"><stop offset="0" stop-color="#FFE6D4"/><stop offset="0.55" stop-color="#F7C4A2"/><stop offset="1" stop-color="#DB9472"/></radialGradient>
+        <radialGradient id="dzHat" cx="0.32" cy="0.3" r="0.85"><stop offset="0" stop-color="#F57A5C"/><stop offset="0.5" stop-color="#C9402A"/><stop offset="1" stop-color="#7E1F10"/></radialGradient>
+        <linearGradient id="dzBrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8341E"/><stop offset="1" stop-color="#761C0E"/></linearGradient>
+        <radialGradient id="dzGreen" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#6CBB8E"/><stop offset="0.55" stop-color="#2F6B4F"/><stop offset="1" stop-color="#173A2A"/></radialGradient>
+        <radialGradient id="dzBlue" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#8CC0EC"/><stop offset="0.55" stop-color="#3474AE"/><stop offset="1" stop-color="#1B4370"/></radialGradient>
+        <radialGradient id="dzBeard" cx="0.45" cy="0.2" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1ECE3"/><stop offset="1" stop-color="#CFC4B3"/></radialGradient>
+        <radialGradient id="dzNose" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFC9B2"/><stop offset="0.6" stop-color="#EE9678"/><stop offset="1" stop-color="#C2664C"/></radialGradient>
+        <radialGradient id="dzIris" cx="0.4" cy="0.6" r="0.6"><stop offset="0" stop-color="#B07A4C"/><stop offset="1" stop-color="#3E2414"/></radialGradient>
+        <radialGradient id="dzEye" cx="0.5" cy="0.35" r="0.65"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E0DA"/></radialGradient>
+        <linearGradient id="dzGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98A12"/><stop offset="0.3" stop-color="#FBD978"/><stop offset="0.6" stop-color="#F2B33D"/><stop offset="1" stop-color="#A86F08"/></linearGradient>
+        <radialGradient id="dzPom" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#FFE9A8"/><stop offset="0.6" stop-color="#F2B33D"/><stop offset="1" stop-color="#B57D0E"/></radialGradient>
+        <radialGradient id="dzBoot" cx="0.35" cy="0.25" r="0.8"><stop offset="0" stop-color="#9A6A44"/><stop offset="1" stop-color="#3A2214"/></radialGradient>
+        <radialGradient id="dzLeaf" cx="0.3" cy="0.3" r="0.8"><stop offset="0" stop-color="#8FD3A8"/><stop offset="1" stop-color="#2F7A52"/></radialGradient>
+        <filter id="dzSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="dzBlush" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+        <circle class="s-bg" cx="220" cy="210" r="200" fill="url(#dzBg)"/>
+        <ellipse cx="240" cy="392" rx="180" ry="16" fill="#1E4A36" opacity="0.22" filter="url(#dzSoft)"/>
+        <g stroke="#9A6508" stroke-width="1.5">
+          <g class="s-coin c1"><ellipse cx="388" cy="376" rx="34" ry="10" fill="url(#dzGold)"/><rect x="354" y="364" width="68" height="12" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="364" rx="34" ry="10" fill="url(#dzGold)"/></g>
+          <g class="s-coin c2"><rect x="354" y="349" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="349" rx="34" ry="10" fill="url(#dzGold)"/></g>
+          <g class="s-coin c3"><rect x="354" y="334" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="334" rx="34" ry="10" fill="url(#dzGold)"/></g>
+          <g class="s-coin c4"><rect x="354" y="319" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="319" rx="34" ry="10" fill="#FBD978"/></g>
+        </g>
+        <g class="s-plant">
+          <path d="M388 318 C386 290 390 268 388 240" stroke="#2F6B4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M388 286 C360 284 344 264 346 244 C370 246 388 262 388 286Z" fill="url(#dzLeaf)"/>
+          <path d="M388 262 C412 256 426 234 422 214 C398 218 384 238 388 262Z" fill="url(#dzLeaf)"/>
+        </g>
+        <g class="s-papa">
+          <ellipse cx="140" cy="380" rx="27" ry="14" fill="url(#dzBoot)"/><ellipse cx="192" cy="380" rx="27" ry="14" fill="url(#dzBoot)"/>
+          <path d="M110 376 Q104 304 130 272 Q165 252 200 272 Q226 304 220 376 Q165 394 110 376Z" fill="url(#dzGreen)"/>
+          <path d="M111 330 Q165 346 219 330 L220 346 Q165 362 110 346Z" fill="#4A2E1C"/>
+          <rect x="154" y="335" width="22" height="18" rx="4" fill="url(#dzPom)" stroke="#8A5A00" stroke-width="2"/>
+          <path d="M128 288 Q102 312 110 344" stroke="url(#dzGreen)" stroke-width="24" stroke-linecap="round" fill="none"/>
+          <circle cx="110" cy="348" r="13" fill="url(#dzSkin)"/>
+          <path d="M202 288 Q232 300 242 320" stroke="#2A6247" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <ellipse cx="104" cy="226" rx="11" ry="15" fill="url(#dzSkin)"/><ellipse cx="226" cy="226" rx="11" ry="15" fill="url(#dzSkin)"/>
+          <circle cx="165" cy="218" r="62" fill="url(#dzSkin)"/>
+          <path d="M106 228 Q102 306 165 326 Q228 306 224 228 Q206 266 165 268 Q124 266 106 228Z" fill="url(#dzBeard)"/>
+          <path d="M154 270 Q165 280 176 270" stroke="#8E3B2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M165 248 Q140 236 124 258 Q146 270 165 256 Q184 270 206 258 Q190 236 165 248Z" fill="url(#dzBeard)"/>
+          <ellipse cx="127" cy="242" rx="12" ry="8" fill="#F0806C" opacity="0.5" filter="url(#dzBlush)"/><ellipse cx="203" cy="242" rx="12" ry="8" fill="#F0806C" opacity="0.5" filter="url(#dzBlush)"/>
+          <g class="s-eyes">
+            <ellipse cx="141" cy="215" rx="14" ry="16" fill="url(#dzEye)"/><ellipse cx="189" cy="215" rx="14" ry="16" fill="url(#dzEye)"/>
+            <circle cx="143" cy="218" r="9.5" fill="url(#dzIris)"/><circle cx="187" cy="218" r="9.5" fill="url(#dzIris)"/>
+            <circle cx="143" cy="219" r="5" fill="#140C08"/><circle cx="187" cy="219" r="5" fill="#140C08"/>
+            <circle cx="139" cy="213" r="3.2" fill="#fff"/><circle cx="183" cy="213" r="3.2" fill="#fff"/><circle cx="147" cy="223" r="1.5" fill="#fff"/><circle cx="191" cy="223" r="1.5" fill="#fff"/>
+          </g>
+          <path d="M126 197 Q141 187 156 195" stroke="#F3EEE6" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M174 195 Q189 187 204 197" stroke="#F3EEE6" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <circle cx="165" cy="240" r="16" fill="url(#dzNose)"/><ellipse cx="159" cy="233" rx="5" ry="3.5" fill="#fff" opacity="0.55"/>
+          <g class="s-hat">
+            <path d="M100 186 Q116 120 148 74 Q172 40 212 32 Q194 54 194 82 Q206 134 230 186Z" fill="url(#dzHat)"/>
+            <circle cx="214" cy="32" r="12" fill="url(#dzPom)"/>
+          </g>
+          <path d="M96 180 Q165 158 234 180 Q238 194 232 200 Q165 180 100 200 Q92 194 96 180Z" fill="url(#dzBrim)"/>
+        </g>
+        <g class="s-kid">
+          <ellipse cx="266" cy="383" rx="17" ry="9" fill="url(#dzBoot)"/><ellipse cx="298" cy="383" rx="17" ry="9" fill="url(#dzBoot)"/>
+          <path d="M252 380 Q246 332 263 314 Q282 302 301 314 Q318 332 312 380 Q282 390 252 380Z" fill="url(#dzBlue)"/>
+          <path d="M262 324 Q252 330 248 330" stroke="#2C6496" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <circle cx="243" cy="326" r="11" fill="url(#dzSkin)"/>
+          <g class="s-wave">
+            <path d="M302 322 Q322 304 326 286" stroke="#2C6496" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="338" cy="266" r="18" fill="url(#dzPom)" stroke="#9A6508" stroke-width="2"/>
+            <path d="M343 259 A8 8 0 1 0 343 273 M329 264 H340 M329 268 H340" stroke="#7A4E00" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <circle cx="327" cy="283" r="9" fill="url(#dzSkin)"/>
+          </g>
+          <ellipse cx="240" cy="272" rx="8" ry="11" fill="url(#dzSkin)"/><ellipse cx="324" cy="272" rx="8" ry="11" fill="url(#dzSkin)"/>
+          <circle cx="282" cy="268" r="44" fill="url(#dzSkin)"/>
+          <ellipse cx="258" cy="288" rx="9" ry="6" fill="#F0806C" opacity="0.55" filter="url(#dzBlush)"/><ellipse cx="306" cy="288" rx="9" ry="6" fill="#F0806C" opacity="0.55" filter="url(#dzBlush)"/>
+          <g fill="#C98262"><circle cx="256" cy="282" r="1.6"/><circle cx="262" cy="286" r="1.6"/><circle cx="302" cy="282" r="1.6"/><circle cx="308" cy="286" r="1.6"/></g>
+          <g class="s-eyes-kid">
+            <ellipse cx="267" cy="268" rx="11" ry="13" fill="url(#dzEye)"/><ellipse cx="297" cy="268" rx="11" ry="13" fill="url(#dzEye)"/>
+            <circle cx="269" cy="270" r="8" fill="url(#dzIris)"/><circle cx="299" cy="270" r="8" fill="url(#dzIris)"/>
+            <circle cx="269" cy="271" r="4.2" fill="#140C08"/><circle cx="299" cy="271" r="4.2" fill="#140C08"/>
+            <circle cx="266" cy="266" r="2.8" fill="#fff"/><circle cx="296" cy="266" r="2.8" fill="#fff"/><circle cx="272" cy="274" r="1.2" fill="#fff"/><circle cx="302" cy="274" r="1.2" fill="#fff"/>
+          </g>
+          <circle cx="282" cy="283" r="8" fill="url(#dzNose)"/>
+          <path d="M270 293 Q282 308 294 293Z" fill="#7A2A1E"/><path d="M276 300 Q282 304 288 300 Q284 296 276 300Z" fill="#E86A5A"/>
+          <g class="s-hat">
+            <path d="M240 254 Q250 206 284 180 Q300 168 320 172 Q306 186 306 206 Q314 232 326 254Z" fill="url(#dzHat)"/>
+            <circle cx="320" cy="172" r="9" fill="url(#dzPom)"/>
+          </g>
+          <path d="M236 248 Q282 232 328 248 Q331 260 325 264 Q282 250 242 264 Q233 260 236 248Z" fill="url(#dzBrim)"/>
+        </g>
+      </svg>
+      </div>
       <div class="hero-text">
-        <span class="badge">Neu ab 2027: Altersvorsorgedepot &amp; Frühstart-Rente</span>
+        <span class="badge">Neu ab 2027: Altersvorsorgedepot &amp; Frühstart&#8209;Rente</span>
         <h1>Kleine Zwerge,<br><span>großes Polster.</span></h1>
         <p class="lead">Alle reden übers Altersvorsorgedepot. Wir zeigen jungen Familien, wie ihr jetzt ein Depot für eure Kinder startet – verständlich, ehrlich und ohne Fachchinesisch.</p>
         <form class="signup" action="api/subscribe.php" method="post" data-signup>
           <label class="sr-only" for="mail-hero">Deine E-Mail-Adresse</label>
-          <input id="mail-hero" type="email" name="email" placeholder="deine@email.de" autocomplete="email" required>
+          <input id="mail-hero" type="email" name="email" placeholder="deine@email.de" autocomplete="email" inputmode="email" required>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="source" value="hero">
-          <button class="btn btn-red" type="submit">Kinderdepot-Guide holen</button>
+          <button class="btn btn-red btn-shine" type="submit">Kinderdepot-Guide holen</button>
           <p class="signup-msg" role="status" aria-live="polite"></p>
         </form>
-        <p class="small">Kostenlos · 10 Minuten Lesezeit · jederzeit abmeldbar · <a href="datenschutz.html">Datenschutz</a></p>
-      </div>
-      <div class="hero-art">
-        <img src="assets/img/zwerge.svg" width="440" height="420" alt="Ein bärtiger Papa-Zwerg hält seinen kleinen Zwerg an der Hand, daneben ein Münzstapel, aus dem ein Pflänzchen wächst">
+        <p class="small">Kostenlos · 10 Min. Lesezeit · jederzeit abmeldbar · <a href="datenschutz.html">Datenschutz</a></p>
       </div>
     </div>
   </section>
@@ -62,32 +153,32 @@
   <!-- Fakten -->
   <section class="facts" aria-label="Fakten">
     <div class="wrap">
-      <div><p class="fact-num">10 € / Monat</p><p class="fact-text">geplanter Staatszuschuss pro Kind (6–18 Jahre) über die Frühstart-Rente</p></div>
-      <div><p class="fact-num">67 Jahre</p><p class="fact-text">Anlagehorizont, wenn ihr bei der Geburt startet – Zeit ist der stärkste Zinseszins-Hebel</p></div>
-      <div><p class="fact-num">ab 25 €</p><p class="fact-text">im Monat reichen für einen soliden ETF-Sparplan fürs Kind</p></div>
+      <div class="fact" data-reveal><p class="fact-num"><span data-count="10">10</span> € / Monat</p><p class="fact-text">geplanter Staatszuschuss pro Kind (6–18 Jahre) über die Frühstart-Rente</p></div>
+      <div class="fact d1" data-reveal><p class="fact-num"><span data-count="67">67</span> Jahre</p><p class="fact-text">Anlagehorizont, wenn ihr bei der Geburt startet – Zeit ist der stärkste Zinseszins-Hebel</p></div>
+      <div class="fact d2" data-reveal><p class="fact-num">ab <span data-count="25">25</span> €</p><p class="fact-text">im Monat reichen für einen soliden ETF-Sparplan fürs Kind</p></div>
     </div>
   </section>
 
   <!-- Altersvorsorgedepot erklärt -->
   <section id="avd" class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Kurz erklärt</p>
         <h2>Was ist eigentlich das Altersvorsorgedepot?</h2>
         <p class="lead">Die Bundesregierung baut die private Altersvorsorge um: Statt Riester soll es ein staatlich gefördertes Depot geben, in dem ihr günstig in ETFs spart. Für Familien ist das spannend – denn es gibt drei Wege, das Thema für eure Kinder zu nutzen.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
           <h3>Altersvorsorgedepot</h3>
           <p>Für euch Eltern: gefördertes Depot statt Riester. Geplant sind staatliche Zulagen – auch zusätzliche Zulagen pro Kind.</p>
         </article>
-        <article class="card featured">
+        <article class="card featured d1" data-reveal>
           <div class="icon icon-gold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a2 2 0 010 4H9"/></svg></div>
           <h3>Frühstart-Rente</h3>
           <p>Für eure Kinder: Der Staat will für jedes Kind von 6 bis 18 Jahren 10 € im Monat in ein Depot einzahlen. Ihr könnt privat aufstocken.</p>
         </article>
-        <article class="card">
+        <article class="card d2" data-reveal>
           <div class="icon icon-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-8-6-8-11a4 4 0 018-1 4 4 0 018 1c0 5-4 8-8 11z"/></svg></div>
           <h3>Eigenes Kinderdepot</h3>
           <p>Geht schon heute: ein Depot auf den Namen des Kindes, ab Geburt, mit ETF-Sparplan. Flexibel und jederzeit erweiterbar.</p>
@@ -100,7 +191,7 @@
   <!-- Rechner -->
   <section id="rechner" class="calc-section">
     <div class="wrap">
-      <div class="calc-controls">
+      <div class="calc-controls" data-reveal>
         <p class="eyebrow">Zinseszins-Rechner</p>
         <h2>Was aus ein paar Euro im Monat werden kann</h2>
         <p class="lead">Schiebt den Regler und seht, wie viel Zeit ausmacht. Am Ende zählt nicht der große Betrag, sondern der frühe Start.</p>
@@ -112,7 +203,7 @@
           <button class="chip" type="button" data-start="6" aria-pressed="false">Ab 6 Jahren</button>
         </div>
       </div>
-      <div class="calc-result" aria-live="polite">
+      <div class="calc-result d1" data-reveal="pop" aria-live="polite">
         <p class="small">Depotwert mit 18 Jahren</p>
         <p class="calc-big"><span id="fv18">8.731</span> €</p>
         <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar"></div></div>
@@ -132,17 +223,17 @@
   <!-- Schritte -->
   <section id="schritte" class="section">
     <div class="wrap steps">
-      <h2 class="center">In 3 Schritten zum Kinderdepot</h2>
-      <div class="step"><div class="step-num step-1">1</div><h3>Guide lesen</h3><p>In 10 Minuten versteht ihr Altersvorsorgedepot, Frühstart-Rente und Kinderdepot – und was davon zu euch passt.</p></div>
-      <div class="step"><div class="step-num step-2">2</div><h3>Depot eröffnen</h3><p>Mit unserer Checkliste wählt ihr einen günstigen Anbieter. Ihr braucht nur Geburtsurkunde, Ausweise und ca. 20 Minuten.</p></div>
-      <div class="step"><div class="step-num step-3">3</div><h3>Sparplan starten</h3><p>Einen breit gestreuten ETF wählen, Sparrate festlegen, fertig. Förderungen nehmt ihr mit, sobald sie starten.</p></div>
+      <h2 data-reveal>In 3 Schritten zum Kinderdepot</h2>
+      <div class="step" data-reveal><div class="step-num step-1">1</div><h3>Guide lesen</h3><p>In 10 Minuten versteht ihr Altersvorsorgedepot, Frühstart-Rente und Kinderdepot – und was davon zu euch passt.</p></div>
+      <div class="step d1" data-reveal><div class="step-num step-2">2</div><h3>Depot eröffnen</h3><p>Mit unserer Checkliste wählt ihr einen günstigen Anbieter. Ihr braucht nur Geburtsurkunde, Ausweise und ca. 20 Minuten.</p></div>
+      <div class="step d2" data-reveal><div class="step-num step-3">3</div><h3>Sparplan starten</h3><p>Einen breit gestreuten ETF wählen, Sparrate festlegen, fertig. Förderungen nehmt ihr mit, sobald sie starten.</p></div>
     </div>
   </section>
 
   <!-- Lead-Magnet -->
   <section id="guide" class="guide">
     <div class="wrap">
-      <div class="guide-box dark">
+      <div class="guide-box dark" data-reveal>
         <div class="guide-cover-wrap" aria-hidden="true">
           <div class="guide-cover">
             <span class="tag">GRATIS-GUIDE</span>
@@ -160,10 +251,10 @@
           </ul>
           <form class="signup" action="api/subscribe.php" method="post" data-signup>
             <label class="sr-only" for="mail-guide">Deine E-Mail-Adresse</label>
-            <input id="mail-guide" type="email" name="email" placeholder="deine@email.de" autocomplete="email" required>
+            <input id="mail-guide" type="email" name="email" placeholder="deine@email.de" autocomplete="email" inputmode="email" required>
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="source" value="guide">
-            <button class="btn btn-gold" type="submit">Guide kostenlos sichern</button>
+            <button class="btn btn-gold btn-shine" type="submit">Guide kostenlos sichern</button>
             <p class="signup-msg" role="status" aria-live="polite"></p>
           </form>
           <p class="small">Kein Spam. Abmeldung mit einem Klick. Hinweise in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -174,8 +265,8 @@
 
   <!-- FAQ -->
   <section id="faq" class="faq">
-    <h2 class="center">Häufige Fragen</h2>
-    <div class="faq-list">
+    <h2 class="center" data-reveal>Häufige Fragen</h2>
+    <div class="faq-list" data-reveal>
       <details open><summary>Ab wann gibt es das Altersvorsorgedepot?</summary><p>Geplant ist der Start 2027. Die Details stehen erst fest, wenn das Gesetz verabschiedet ist. Ein Kinderdepot könnt ihr aber schon heute eröffnen.</p></details>
       <details><summary>Depot auf den Namen des Kindes oder auf unseren?</summary><p>Beides hat Vor- und Nachteile (Steuerfreibetrag, Zugriff mit 18, BAföG). Im Guide vergleichen wir beide Varianten.</p></details>
       <details><summary>Was passiert, wenn die Börse fällt?</summary><p>Kurse schwanken, auch stark. Über 18 Jahre und mehr gleichen sich Schwankungen bei breit gestreuten ETFs historisch meist aus – eine Garantie gibt es nicht.</p></details>
@@ -185,6 +276,11 @@
   </section>
 
 </main>
+
+<!-- Fester Button unten auf dem Handy -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a class="btn btn-red" href="#guide" tabindex="-1">Gratis-Guide holen</a>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">
