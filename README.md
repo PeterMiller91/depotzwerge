@@ -1,0 +1,97 @@
+# depotzwerge.de
+
+Landingpage für junge Familien rund um Altersvorsorgedepot, Frühstart-Rente und Kinderdepot.
+Statisches HTML/CSS/JS plus ein kleines PHP-Skript für die Newsletter-Anmeldung (Brevo, Double-Opt-in).
+Kein Build-Schritt, keine Datenbank, keine externen Abhängigkeiten. Läuft auf jedem netcup-Webhosting mit PHP ≥ 7.4.
+
+## Ordnerstruktur
+
+```
+depotzwerge/
+├── public/              ← Dokumentenstamm (Webroot) der Domain
+│   ├── index.html       Landingpage
+│   ├── impressum.html, datenschutz.html, risikohinweis.html
+│   ├── bestaetigen.html (nach Anmeldung), danke.html (nach Bestätigung), fehler.html, 404.html
+│   ├── api/subscribe.php  Newsletter-Anmeldung
+│   ├── assets/          CSS, JS, Bilder, Schriften (lokal, DSGVO-freundlich)
+│   └── .htaccess        HTTPS, Sicherheits-Header, Caching
+├── config/
+│   └── config.sample.php  Vorlage → auf dem Server als config.php kopieren
+├── data/                Laufzeitdaten (Logs, Test-CSV) – nicht im Git
+└── .htaccess            Fallback, falls der Webroot nicht auf public/ zeigt
+```
+
+## Einrichtung auf netcup (einmalig)
+
+### Variante A: per SSH (empfohlen, wenn dein Tarif SSH hat)
+
+1. Im netcup-Kundenbereich (WCP/Plesk) SSH-Zugang aktivieren und per SSH einloggen.
+2. Repository holen (ersetze `DEIN-GITHUB-NAME`):
+
+   ```bash
+   cd ~
+   git clone https://github.com/DEIN-GITHUB-NAME/depotzwerge.git
+   ```
+
+   Bei einem privaten Repository: auf dem Server einen Deploy-Key erzeugen
+   (`ssh-keygen -t ed25519 -f ~/.ssh/depotzwerge`), den öffentlichen Schlüssel auf GitHub unter
+   *Settings › Deploy keys* eintragen und per `git clone git@github.com:DEIN-GITHUB-NAME/depotzwerge.git` klonen.
+
+3. Konfiguration anlegen:
+
+   ```bash
+   cd ~/depotzwerge
+   cp config/config.sample.php config/config.php
+   nano config/config.php
+   ```
+
+4. In Plesk: *Websites & Domains › depotzwerge.de › Hosting-Einstellungen › Dokumentenstamm*
+   auf den Ordner `depotzwerge/public` setzen.
+5. SSL: *SSL/TLS-Zertifikate › Let's Encrypt* aktivieren.
+
+**Updates einspielen:**
+
+```bash
+cd ~/depotzwerge && git pull
+```
+
+### Variante B: Plesk-Git-Funktion (ohne SSH)
+
+1. *Websites & Domains › depotzwerge.de › Git › Repository hinzufügen*
+2. Remote-Repository: `https://github.com/DEIN-GITHUB-NAME/depotzwerge.git`
+   (privat: Plesk zeigt einen SSH-Schlüssel an → auf GitHub als Deploy-Key eintragen).
+3. Bereitstellungsmodus „Automatisch“ oder „Manuell“, Zielverzeichnis z. B. `/depotzwerge`.
+4. Dokumentenstamm auf `/depotzwerge/public` setzen (siehe oben).
+5. `config/config.sample.php` im Plesk-Dateimanager als `config/config.php` kopieren und ausfüllen.
+6. Updates: in Plesk auf „Pull Updates“ klicken (oder Webhook für automatisches Deployment nutzen).
+
+> Zeigt der Dokumentenstamm doch auf den Repository-Ordner selbst, leitet die `.htaccess` im
+> Hauptordner alles nach `public/` weiter und sperrt `.git`, `config` und `data`.
+
+## Newsletter mit Brevo einrichten
+
+1. In Brevo eine Kontaktliste anlegen (z. B. „Depotzwerge Guide“) → **Listen-ID** notieren.
+2. Eine E-Mail-Vorlage für das Double-Opt-in anlegen: Sie muss den Bestätigungslink
+   `{{ doubleoptin }}` enthalten → **Vorlagen-ID** notieren.
+3. API-Schlüssel erzeugen: *Einstellungen › SMTP & API › API-Schlüssel*.
+4. In `config/config.php` eintragen und `'mode' => 'brevo'` setzen.
+5. In Brevo eine Automation „Kontakt zur Liste hinzugefügt“ → Guide-PDF verschicken.
+
+Solange `'mode' => 'file'` gesetzt ist, landen Anmeldungen nur zum Testen in `data/subscribers.csv`
+(**ohne** Bestätigung – nicht für echte Newsletter verwenden). Fehler stehen in `data/error.log`.
+
+## Lokal testen
+
+```bash
+php -S localhost:8000 -t public
+```
+
+Dann <http://localhost:8000> öffnen. (`.htaccess` wird dabei nicht ausgewertet.)
+
+## Vor dem Livegang
+
+- [ ] Impressum und Datenschutz mit echten Angaben füllen und prüfen lassen
+- [ ] `[DEIN NAME]` im FAQ (`public/index.html`) ersetzen
+- [ ] Förderdetails zu Altersvorsorgedepot und Frühstart-Rente mit dem verabschiedeten Gesetz abgleichen
+- [ ] Brevo einrichten und eine Testanmeldung durchspielen
+- [ ] Guide-PDF erstellen

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420" width="440" height="420">
+  <title>Papa-Zwerg und Kind-Zwerg mit Münzstapel</title>
+      <defs>
+        <radialGradient id="dzBg" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#F3FAF5"/><stop offset="1" stop-color="#CFE6D7"/></radialGradient>
+        <radialGradient id="dzSkin" cx="0.38" cy="0.32" r="0.72"><stop offset="0" stop-color="#FFE6D4"/><stop offset="0.55" stop-color="#F7C4A2"/><stop offset="1" stop-color="#DB9472"/></radialGradient>
+        <radialGradient id="dzHat" cx="0.32" cy="0.3" r="0.85"><stop offset="0" stop-color="#F57A5C"/><stop offset="0.5" stop-color="#C9402A"/><stop offset="1" stop-color="#7E1F10"/></radialGradient>
+        <linearGradient id="dzBrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8341E"/><stop offset="1" stop-color="#761C0E"/></linearGradient>
+        <radialGradient id="dzGreen" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#6CBB8E"/><stop offset="0.55" stop-color="#2F6B4F"/><stop offset="1" stop-color="#173A2A"/></radialGradient>
+        <radialGradient id="dzBlue" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#8CC0EC"/><stop offset="0.55" stop-color="#3474AE"/><stop offset="1" stop-color="#1B4370"/></radialGradient>
+        <radialGradient id="dzBeard" cx="0.45" cy="0.2" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1ECE3"/><stop offset="1" stop-color="#CFC4B3"/></radialGradient>
+        <radialGradient id="dzNose" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFC9B2"/><stop offset="0.6" stop-color="#EE9678"/><stop offset="1" stop-color="#C2664C"/></radialGradient>
+        <radialGradient id="dzIris" cx="0.4" cy="0.6" r="0.6"><stop offset="0" stop-color="#B07A4C"/><stop offset="1" stop-color="#3E2414"/></radialGradient>
+        <radialGradient id="dzEye" cx="0.5" cy="0.35" r="0.65"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E0DA"/></radialGradient>
+        <linearGradient id="dzGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98A12"/><stop offset="0.3" stop-color="#FBD978"/><stop offset="0.6" stop-color="#F2B33D"/><stop offset="1" stop-color="#A86F08"/></linearGradient>
+        <radialGradient id="dzPom" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#FFE9A8"/><stop offset="0.6" stop-color="#F2B33D"/><stop offset="1" stop-color="#B57D0E"/></radialGradient>
+        <radialGradient id="dzBoot" cx="0.35" cy="0.25" r="0.8"><stop offset="0" stop-color="#9A6A44"/><stop offset="1" stop-color="#3A2214"/></radialGradient>
+        <radialGradient id="dzLeaf" cx="0.3" cy="0.3" r="0.8"><stop offset="0" stop-color="#8FD3A8"/><stop offset="1" stop-color="#2F7A52"/></radialGradient>
+        <filter id="dzSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="dzBlush" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <circle cx="220" cy="210" r="200" fill="url(#dzBg)"/>
+      <ellipse cx="240" cy="392" rx="180" ry="16" fill="#1E4A36" opacity="0.22" filter="url(#dzSoft)"/>
+      <!-- Münzstapel + Pflanze -->
+      <g stroke="#9A6508" stroke-width="1.5">
+        <ellipse cx="388" cy="376" rx="34" ry="10" fill="url(#dzGold)"/><rect x="354" y="364" width="68" height="12" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="364" rx="34" ry="10" fill="url(#dzGold)"/>
+        <rect x="354" y="349" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="349" rx="34" ry="10" fill="url(#dzGold)"/>
+        <rect x="354" y="334" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="334" rx="34" ry="10" fill="url(#dzGold)"/>
+        <rect x="354" y="319" width="68" height="15" fill="url(#dzGold)" stroke="none"/><ellipse cx="388" cy="319" rx="34" ry="10" fill="#FBD978"/>
+      </g>
+      <path d="M388 318 C386 290 390 268 388 240" stroke="#2F6B4F" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M388 286 C360 284 344 264 346 244 C370 246 388 262 388 286Z" fill="url(#dzLeaf)"/>
+      <path d="M388 262 C412 256 426 234 422 214 C398 218 384 238 388 262Z" fill="url(#dzLeaf)"/>
+      <!-- Papa-Zwerg -->
+      <ellipse cx="140" cy="380" rx="27" ry="14" fill="url(#dzBoot)"/><ellipse cx="192" cy="380" rx="27" ry="14" fill="url(#dzBoot)"/>
+      <path d="M110 376 Q104 304 130 272 Q165 252 200 272 Q226 304 220 376 Q165 394 110 376Z" fill="url(#dzGreen)"/>
+      <path d="M111 330 Q165 346 219 330 L220 346 Q165 362 110 346Z" fill="#4A2E1C"/>
+      <rect x="154" y="335" width="22" height="18" rx="4" fill="url(#dzPom)" stroke="#8A5A00" stroke-width="2"/>
+      <path d="M128 288 Q102 312 110 344" stroke="url(#dzGreen)" stroke-width="24" stroke-linecap="round" fill="none"/>
+      <circle cx="110" cy="348" r="13" fill="url(#dzSkin)"/>
+      <path d="M202 288 Q232 300 242 320" stroke="#2A6247" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <ellipse cx="104" cy="226" rx="11" ry="15" fill="url(#dzSkin)"/><ellipse cx="226" cy="226" rx="11" ry="15" fill="url(#dzSkin)"/>
+      <circle cx="165" cy="218" r="62" fill="url(#dzSkin)"/>
+      <path d="M106 228 Q102 306 165 326 Q228 306 224 228 Q206 266 165 268 Q124 266 106 228Z" fill="url(#dzBeard)"/>
+      <path d="M154 270 Q165 280 176 270" stroke="#8E3B2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M165 248 Q140 236 124 258 Q146 270 165 256 Q184 270 206 258 Q190 236 165 248Z" fill="url(#dzBeard)"/>
+      <ellipse cx="127" cy="242" rx="12" ry="8" fill="#F0806C" opacity="0.5" filter="url(#dzBlush)"/><ellipse cx="203" cy="242" rx="12" ry="8" fill="#F0806C" opacity="0.5" filter="url(#dzBlush)"/>
+      <ellipse cx="141" cy="215" rx="14" ry="16" fill="url(#dzEye)"/><ellipse cx="189" cy="215" rx="14" ry="16" fill="url(#dzEye)"/>
+      <circle cx="143" cy="218" r="9.5" fill="url(#dzIris)"/><circle cx="187" cy="218" r="9.5" fill="url(#dzIris)"/>
+      <circle cx="143" cy="219" r="5" fill="#140C08"/><circle cx="187" cy="219" r="5" fill="#140C08"/>
+      <circle cx="139" cy="213" r="3.2" fill="#fff"/><circle cx="183" cy="213" r="3.2" fill="#fff"/><circle cx="147" cy="223" r="1.5" fill="#fff"/><circle cx="191" cy="223" r="1.5" fill="#fff"/>
+      <path d="M126 197 Q141 187 156 195" stroke="#F3EEE6" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M174 195 Q189 187 204 197" stroke="#F3EEE6" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="165" cy="240" r="16" fill="url(#dzNose)"/><ellipse cx="159" cy="233" rx="5" ry="3.5" fill="#fff" opacity="0.55"/>
+      <path d="M100 186 Q116 120 148 74 Q172 40 212 32 Q194 54 194 82 Q206 134 230 186Z" fill="url(#dzHat)"/>
+      <path d="M96 180 Q165 158 234 180 Q238 194 232 200 Q165 180 100 200 Q92 194 96 180Z" fill="url(#dzBrim)"/>
+      <circle cx="214" cy="32" r="12" fill="url(#dzPom)"/>
+      <!-- Kind-Zwerg -->
+      <ellipse cx="266" cy="383" rx="17" ry="9" fill="url(#dzBoot)"/><ellipse cx="298" cy="383" rx="17" ry="9" fill="url(#dzBoot)"/>
+      <path d="M252 380 Q246 332 263 314 Q282 302 301 314 Q318 332 312 380 Q282 390 252 380Z" fill="url(#dzBlue)"/>
+      <path d="M262 324 Q252 330 248 330" stroke="#2C6496" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <circle cx="243" cy="326" r="11" fill="url(#dzSkin)"/>
+      <path d="M302 322 Q322 304 326 286" stroke="#2C6496" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <circle cx="338" cy="266" r="18" fill="url(#dzPom)" stroke="#9A6508" stroke-width="2"/>
+      <text x="338" y="274" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="22" fill="#7A4E00">€</text>
+      <circle cx="327" cy="283" r="9" fill="url(#dzSkin)"/>
+      <ellipse cx="240" cy="272" rx="8" ry="11" fill="url(#dzSkin)"/><ellipse cx="324" cy="272" rx="8" ry="11" fill="url(#dzSkin)"/>
+      <circle cx="282" cy="268" r="44" fill="url(#dzSkin)"/>
+      <ellipse cx="258" cy="288" rx="9" ry="6" fill="#F0806C" opacity="0.55" filter="url(#dzBlush)"/><ellipse cx="306" cy="288" rx="9" ry="6" fill="#F0806C" opacity="0.55" filter="url(#dzBlush)"/>
+      <g fill="#C98262"><circle cx="256" cy="282" r="1.6"/><circle cx="262" cy="286" r="1.6"/><circle cx="302" cy="282" r="1.6"/><circle cx="308" cy="286" r="1.6"/></g>
+      <ellipse cx="267" cy="268" rx="11" ry="13" fill="url(#dzEye)"/><ellipse cx="297" cy="268" rx="11" ry="13" fill="url(#dzEye)"/>
+      <circle cx="269" cy="270" r="8" fill="url(#dzIris)"/><circle cx="299" cy="270" r="8" fill="url(#dzIris)"/>
+      <circle cx="269" cy="271" r="4.2" fill="#140C08"/><circle cx="299" cy="271" r="4.2" fill="#140C08"/>
+      <circle cx="266" cy="266" r="2.8" fill="#fff"/><circle cx="296" cy="266" r="2.8" fill="#fff"/><circle cx="272" cy="274" r="1.2" fill="#fff"/><circle cx="302" cy="274" r="1.2" fill="#fff"/>
+      <circle cx="282" cy="283" r="8" fill="url(#dzNose)"/>
+      <path d="M270 293 Q282 308 294 293Z" fill="#7A2A1E"/><path d="M276 300 Q282 304 288 300 Q284 296 276 300Z" fill="#E86A5A"/>
+      <path d="M240 254 Q250 206 284 180 Q300 168 320 172 Q306 186 306 206 Q314 232 326 254Z" fill="url(#dzHat)"/>
+      <path d="M236 248 Q282 232 328 248 Q331 260 325 264 Q282 250 242 264 Q233 260 236 248Z" fill="url(#dzBrim)"/>
+      <circle cx="320" cy="172" r="9" fill="url(#dzPom)"/>
+    </svg>

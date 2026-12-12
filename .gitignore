@@ -1,0 +1,10 @@
+# Zugangsdaten – niemals committen
+config/config.php
+
+# Laufzeitdaten vom Server
+data/*
+!data/.htaccess
+!data/.gitkeep
+
+.DS_Store
+Thumbs.db

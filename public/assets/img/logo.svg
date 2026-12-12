@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <title>Depotzwerge</title>
+  <defs>
+    <radialGradient id="s" cx="0.38" cy="0.32" r="0.72"><stop offset="0" stop-color="#FFE6D4"/><stop offset="0.55" stop-color="#F7C4A2"/><stop offset="1" stop-color="#DB9472"/></radialGradient>
+    <radialGradient id="h" cx="0.32" cy="0.3" r="0.85"><stop offset="0" stop-color="#F57A5C"/><stop offset="0.5" stop-color="#C9402A"/><stop offset="1" stop-color="#7E1F10"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8341E"/><stop offset="1" stop-color="#761C0E"/></linearGradient>
+    <radialGradient id="w" cx="0.45" cy="0.2" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1ECE3"/><stop offset="1" stop-color="#CFC4B3"/></radialGradient>
+    <radialGradient id="n" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFC9B2"/><stop offset="0.6" stop-color="#EE9678"/><stop offset="1" stop-color="#C2664C"/></radialGradient>
+    <radialGradient id="p" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#FFE9A8"/><stop offset="0.6" stop-color="#F2B33D"/><stop offset="1" stop-color="#B57D0E"/></radialGradient>
+  </defs>
+  <circle cx="22" cy="27" r="12" fill="url(#s)"/>
+  <path d="M11 28 Q11 42 22 43 Q33 42 33 28 Q28 34 22 34 Q16 34 11 28Z" fill="url(#w)"/>
+  <circle cx="18" cy="26" r="2.6" fill="#140C08"/><circle cx="26" cy="26" r="2.6" fill="#140C08"/>
+  <circle cx="17.2" cy="25" r="0.9" fill="#fff"/><circle cx="25.2" cy="25" r="0.9" fill="#fff"/>
+  <circle cx="22" cy="31" r="3.6" fill="url(#n)"/>
+  <path d="M9 23 Q14 8 24 3 Q30 1 35 3 Q31 8 31 13 Q33 19 35 23Z" fill="url(#h)"/>
+  <path d="M8 21 Q22 17 36 21 L36 25 Q22 21 8 25Z" fill="url(#b)"/>
+  <circle cx="35" cy="3.5" r="3" fill="url(#p)"/>
+</svg>
