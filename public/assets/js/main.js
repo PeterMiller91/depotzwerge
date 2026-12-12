@@ -57,61 +57,121 @@
   }
 
   /* ---------- Zinseszins-Rechner ---------- */
-  var RATE = 0.05; // angenommene Rendite p. a.
+  var RATE = 0.05;      // angenommene Rendite p. a.
+  var STATE = 10;       // geplante Frühstart-Rente: 10 € / Monat
   var range = document.getElementById('rate');
   if (range) {
-    var out = document.getElementById('rate-out');
-    var chips = document.querySelectorAll('.chip[data-start]');
-    var el = {
-      fv18: document.getElementById('fv18'),
-      paid: document.getElementById('paid'),
-      gain: document.getElementById('gain'),
-      fv67: document.getElementById('fv67'),
-      bar: document.getElementById('bar')
-    };
-    var bigBox = el.fv18.parentNode;
-    var midBox = el.fv67.parentNode;
+    var $ = function (id) { return document.getElementById(id); };
+    var out = $('rate-out');
+    var chart = $('chart');
+    var fsr = $('fsr');
+    var legendState = $('legend-state');
+    var startChips = document.querySelectorAll('.chip[data-start]');
+    var presets = document.querySelectorAll('.preset[data-amount]');
+    var nums = { fv18: $('fv18'), paid: $('paid'), state: $('state'), gain: $('gain'), fv67: $('fv67') };
+    var multi = $('multi');
     var start = 0;
-    var last = { fv18: 0, paid: 0, gain: 0, fv67: 0 };
+    var last = { fv18: 0, paid: 0, state: 0, gain: 0, fv67: 0 };
     var started = false;
 
+    // 18 Säulen (eine pro Lebensjahr) anlegen
+    var cols = [];
+    for (var y = 1; y <= 18; y++) {
+      var col = document.createElement('div'); col.className = 'col';
+      var stack = document.createElement('div'); stack.className = 'stack';
+      stack.style.transitionDelay = (y * 0.03) + 's';
+      var segs = {};
+      ['paid', 'state', 'gain'].forEach(function (k) {
+        var seg = document.createElement('div'); seg.className = 'seg seg-' + k;
+        stack.appendChild(seg); segs[k] = seg;
+      });
+      col.appendChild(stack); chart.appendChild(col);
+      cols.push({ stack: stack, segs: segs });
+    }
+
     var bump = function (node) {
-      if (reduceMotion) return;
-      node.classList.remove('bump');
-      void node.offsetWidth; // Animation neu starten
-      node.classList.add('bump');
+      if (reduceMotion || !node) return;
+      node.classList.remove('bump'); void node.offsetWidth; node.classList.add('bump');
+    };
+
+    // Monatlich simulieren: Einzahlung + ggf. Staat, Verzinsung mit 5 % p. a.
+    var simulate = function (m, startAge, withState) {
+      var r = RATE / 12, bal = 0, paid = 0, state = 0, years = [];
+      for (var month = 0; month < 216; month++) {
+        var age = month / 12;
+        bal *= 1 + r;
+        if (age >= startAge) { bal += m; paid += m; }
+        if (withState && age >= 6) { bal += STATE; state += STATE; }
+        if ((month + 1) % 12 === 0) years.push({ total: bal, paid: paid, state: state });
+      }
+      return years;
     };
 
     var calc = function (animate) {
       var m = Number(range.value);
-      var n = (18 - start) * 12;
-      var r = RATE / 12;
-      var fv18 = m * (Math.pow(1 + r, n) - 1) / r;
-      var paid = m * n;
-      var v = { fv18: fv18, paid: paid, gain: fv18 - paid, fv67: fv18 * Math.pow(1 + RATE, 67 - 18) };
+      var withState = fsr.checked;
+      var years = simulate(m, start, withState);
+      var end = years[17];
+      var v = {
+        fv18: end.total, paid: end.paid, state: end.state,
+        gain: end.total - end.paid - end.state,
+        fv67: end.total * Math.pow(1 + RATE, 67 - 18)
+      };
       out.textContent = fmt(m) + ' €';
-      Object.keys(v).forEach(function (k) { tween(el[k], last[k], v[k], animate ? 500 : 1200); });
-      el.bar.style.width = (paid / fv18 * 100).toFixed(1) + '%';
+      Object.keys(v).forEach(function (k) { tween(nums[k], last[k], v[k], animate ? 600 : 1400); });
+      var own = v.paid + v.state;
+      multi.innerHTML = '';
+      multi.appendChild(document.createTextNode('aus ' + fmt(own) + ' € eingezahlt – das '));
+      var strong = document.createElement('strong');
+      strong.textContent = (v.fv18 / own).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '-fache';
+      multi.appendChild(strong);
+      legendState.hidden = !withState;
+
+      var max = end.total;
+      years.forEach(function (yr, i) {
+        var c = cols[i];
+        var g = Math.max(yr.total - yr.paid - yr.state, 0);
+        c.stack.style.height = (yr.total / max * 100) + '%';
+        var tot = yr.total || 1;
+        c.segs.paid.style.height = (yr.paid / tot * 100) + '%';
+        c.segs.state.style.height = (yr.state / tot * 100) + '%';
+        c.segs.gain.style.height = (g / tot * 100) + '%';
+      });
       last = v;
+      // Schnellwahl-Buttons markieren
+      each(presets, function (p) { p.setAttribute('aria-pressed', Number(p.getAttribute('data-amount')) === m ? 'true' : 'false'); });
+    };
+
+    var setAmount = function (val) {
+      var min = Number(range.min), max = Number(range.max);
+      range.value = String(Math.min(max, Math.max(min, val)));
+      bump(out);
+      calc(true);
     };
 
     range.addEventListener('input', function () { calc(true); });
-    range.addEventListener('change', function () { bump(bigBox); bump(midBox); });
-    each(chips, function (chip) {
+    range.addEventListener('change', function () { bump(nums.fv18.parentNode); });
+    each(document.querySelectorAll('.round-btn[data-step]'), function (btn) {
+      btn.addEventListener('click', function () { setAmount(Number(range.value) + Number(btn.getAttribute('data-step'))); });
+    });
+    each(presets, function (p) {
+      p.addEventListener('click', function () { setAmount(Number(p.getAttribute('data-amount'))); bump(nums.fv18.parentNode); });
+    });
+    each(startChips, function (chip) {
       chip.addEventListener('click', function () {
         start = Number(chip.getAttribute('data-start'));
-        each(chips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-        calc(true);
-        bump(bigBox); bump(midBox);
+        each(startChips, function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        calc(true); bump(nums.fv18.parentNode); bump(nums.fv67.parentNode);
       });
     });
+    fsr.addEventListener('change', function () { calc(true); bump(nums.fv18.parentNode); bump(nums.fv67.parentNode); });
 
-    // Erst rechnen (und hochzählen), wenn der Rechner sichtbar wird
+    // Erst rechnen (Säulen wachsen, Zahlen zählen hoch), wenn der Rechner sichtbar wird
     var run = function () { if (!started) { started = true; calc(false); } };
     if (hasIO && !reduceMotion) {
       new IntersectionObserver(function (e, obs) {
         if (e[0].isIntersecting) { run(); obs.disconnect(); }
-      }, { threshold: 0.3 }).observe(document.getElementById('rechner'));
+      }, { threshold: 0.25 }).observe($('rechner'));
     } else {
       run();
     }

@@ -15,9 +15,9 @@
   <meta property="og:image" content="https://depotzwerge.de/assets/img/zwerge.svg">
   <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/boot.js"></script>
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script src="assets/js/boot.js?v=3"></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -194,26 +194,63 @@
       <div class="calc-controls" data-reveal>
         <p class="eyebrow">Zinseszins-Rechner</p>
         <h2>Was aus ein paar Euro im Monat werden kann</h2>
-        <p class="lead">Schiebt den Regler und seht, wie viel Zeit ausmacht. Am Ende zählt nicht der große Betrag, sondern der frühe Start.</p>
-        <label class="calc-label" for="rate"><span>Monatliche Sparrate</span><output id="rate-out" for="rate">25 €</output></label>
-        <input id="rate" type="range" min="10" max="200" step="5" value="25">
-        <p class="calc-start" id="start-label">Start</p>
-        <div class="chips" role="group" aria-labelledby="start-label">
-          <button class="chip" type="button" data-start="0" aria-pressed="true">Ab Geburt</button>
-          <button class="chip" type="button" data-start="6" aria-pressed="false">Ab 6 Jahren</button>
+        <p class="lead">Stellt eure Sparrate ein und seht zu, wie das Depot eures Kindes wächst. Am Ende zählt nicht der große Betrag, sondern der frühe Start.</p>
+
+        <div class="calc-panel">
+          <label class="calc-q" for="rate">Wie viel spart ihr im Monat?</label>
+          <div class="amount">
+            <button class="round-btn" type="button" data-step="-5" aria-label="5 Euro weniger">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <output class="amount-out" id="rate-out" for="rate">25 €</output>
+            <button class="round-btn" type="button" data-step="5" aria-label="5 Euro mehr">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <input id="rate" type="range" min="5" max="300" step="5" value="25">
+          <div class="presets" role="group" aria-label="Schnellauswahl Sparrate">
+            <button class="preset" type="button" data-amount="10" aria-pressed="false">10 €</button>
+            <button class="preset" type="button" data-amount="25" aria-pressed="true">25 €</button>
+            <button class="preset" type="button" data-amount="50" aria-pressed="false">50 €</button>
+            <button class="preset" type="button" data-amount="100" aria-pressed="false">100 €</button>
+          </div>
+
+          <p class="calc-q" id="start-label">Ab wann?</p>
+          <div class="chips" role="group" aria-labelledby="start-label">
+            <button class="chip" type="button" data-start="0" aria-pressed="true">Ab Geburt</button>
+            <button class="chip" type="button" data-start="6" aria-pressed="false">Ab 6 Jahren</button>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="fsr">
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-text">Frühstart-Rente einrechnen<small>+10 € im Monat vom Staat, 6–18 Jahre (geplant)</small></span>
+          </label>
         </div>
       </div>
-      <div class="calc-result d1" data-reveal="pop" aria-live="polite">
-        <p class="small">Depotwert mit 18 Jahren</p>
-        <p class="calc-big"><span id="fv18">8.731</span> €</p>
-        <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar"></div></div>
-        <div class="legend">
-          <span><span class="dot dot-gold"></span>Eingezahlt: <span id="paid">5.400</span> €</span>
-          <span><span class="dot dot-mint"></span>Erträge: <span id="gain">3.331</span> €</span>
+
+      <div class="calc-result d1" data-reveal="pop">
+        <div class="result-head">
+          <p class="small">Depotwert mit 18 Jahren</p>
+          <p class="calc-big" aria-live="polite"><span id="fv18">8.730</span> €</p>
+          <p class="multiplier" id="multi">aus 5.400 € eingezahlt</p>
         </div>
+
+        <div class="chart" id="chart" aria-hidden="true"></div>
+        <div class="axis" aria-hidden="true"><span>Geburt</span><span>6 J.</span><span>12 J.</span><span>18 J.</span></div>
+
+        <ul class="legend">
+          <li><span class="dot dot-paid"></span>Eingezahlt<strong><span id="paid">5.400</span> €</strong></li>
+          <li id="legend-state" hidden><span class="dot dot-state"></span>Vom Staat<strong><span id="state">1.440</span> €</strong></li>
+          <li><span class="dot dot-gain"></span>Erträge<strong><span id="gain">3.330</span> €</strong></li>
+        </ul>
+
         <div class="calc-67">
-          <p>Und wenn das Geld einfach liegen bleibt bis zur Rente mit 67?</p>
-          <p class="calc-mid"><span id="fv67">95.000</span> €</p>
+          <svg class="calc-67-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+          <div>
+            <p>Bleibt das Geld bis zur Rente mit 67 liegen, wird daraus:</p>
+            <p class="calc-mid" aria-live="polite"><span id="fv67">95.000</span> €</p>
+          </div>
         </div>
         <p class="disclaimer">Beispielrechnung mit angenommenen 5 % Rendite pro Jahr, ohne Kosten und Steuern. Aktienkurse schwanken, Verluste sind möglich. Keine Anlageberatung.</p>
       </div>
