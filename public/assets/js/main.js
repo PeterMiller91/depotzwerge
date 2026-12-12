@@ -153,7 +153,7 @@
       strong.textContent = de(own > 0 ? v.fv18 / own : 0, 1) + '-fache';
       multi.appendChild(strong);
       legendState.hidden = !o.withState;
-      $('fv18-label').textContent = o.infl ? 'Depotwert mit 18 Jahren (in heutiger Kaufkraft)' : 'Depotwert mit 18 Jahren';
+      $('fv18-label').textContent = o.infl ? 'So viel hat euer Kind zum 18. Geburtstag (in heutigem Geld)' : 'So viel hat euer Kind zum 18. Geburtstag';
       $('assume').textContent = 'Beispielrechnung mit angenommenen ' + de(o.rate * 100, 1) + ' % Rendite pro Jahr, ' +
         (o.cost > 0 ? de(o.cost * 100, 2) + ' % Kosten pro Jahr' : 'ohne Kosten') +
         (o.infl ? ', abzüglich 2 % Inflation' : '') + ', ohne Steuern.';

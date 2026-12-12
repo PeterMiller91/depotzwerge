@@ -561,3 +561,16 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--red); cursor:
   justify-self: start; font: inherit; font-size: 14px; font-weight: 800; color: var(--green);
   background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
 }
+
+/* ---------- Zwergen-Wörterbuch ---------- */
+.lexicon { margin-top: 28px; background: var(--gold-soft); border-radius: var(--radius); padding: 24px 20px; }
+.lexicon h3 { font-size: 22px; }
+.lexicon-sub { color: var(--ink-soft); font-size: 15px; margin: 4px 0 16px; }
+.lexicon dl { margin: 0; display: grid; gap: 14px; }
+.lexicon dl > div { background: #fff; border-radius: 16px; padding: 14px 16px; }
+.lexicon dt { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 19px; color: var(--gold-ink); }
+.lexicon dd { margin: 2px 0 0; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+@media (min-width: 760px) {
+  .lexicon { padding: 32px; }
+  .lexicon dl { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
