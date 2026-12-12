@@ -103,3 +103,11 @@ Dann <http://localhost:8000> öffnen. (`.htaccess` wird dabei nicht ausgewertet.
   `node guide/build.js` → schreibt `public/downloads/depotzwerge-kinderdepot-startplan.pdf`
 - Download-Link für die Brevo-Mail: `https://depotzwerge.de/downloads/depotzwerge-kinderdepot-startplan.pdf`
 - Vor dem Versand `[DEIN NAME], [ADRESSE], [E-MAIL]` auf der letzten Seite ersetzen.
+
+## Brevo (Stand der Einrichtung)
+
+- Vorlage **Double-Opt-in**: „Depotzwerge – Double-Opt-in Bestätigung“, ID **43** → in `config/config.php` als `brevo_doi_template_id`
+- Vorlage **Willkommen + Startplan**: „Depotzwerge – Willkommen + Startplan“, ID **44** (für eine Automation „Kontakt zur Liste hinzugefügt“)
+- Liste „Depotzwerge Newsletter“ in Brevo anlegen → ID als `brevo_list_id` eintragen
+- Absender `hallo@depotzwerge.de` anlegen und Domain `depotzwerge.de` in Brevo verifizieren (DNS-Einträge bei netcup)
+- Wöchentlicher Newsletter: Ein geplanter Claude-Task legt jeden Donnerstag gegen 11:30 Uhr einen Entwurf an und schickt eine Testmail. Versenden tust du selbst in Brevo.
