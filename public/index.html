@@ -15,9 +15,9 @@
   <meta property="og:image" content="https://depotzwerge.de/assets/img/zwerge.svg">
   <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script src="assets/js/boot.js?v=4"></script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <script src="assets/js/boot.js?v=5"></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -226,12 +226,46 @@
             <span class="switch-ui" aria-hidden="true"></span>
             <span class="switch-text">Frühstart-Rente einrechnen<small>+10 € im Monat vom Staat, 6–18 Jahre (geplant)</small></span>
           </label>
+
+          <details class="expert" id="expert">
+            <summary>
+              <svg class="expert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+              <span>Expertenmodus<small>Rendite, Kosten, Einmalbetrag, Dynamik, Inflation</small></span>
+            </summary>
+            <div class="expert-body">
+              <div class="exp-field">
+                <label for="exp-rate">Rendite pro Jahr</label><output id="exp-rate-out" for="exp-rate">5,0 %</output>
+                <input id="exp-rate" type="range" min="0" max="10" step="0.5" value="5">
+                <p class="exp-hint">Weltweite Aktien-ETFs: historisch etwa 6–8 % pro Jahr, aber ohne Garantie.</p>
+              </div>
+              <div class="exp-field">
+                <label for="exp-cost">Kosten pro Jahr (ETF + Depot)</label><output id="exp-cost-out" for="exp-cost">0,00 %</output>
+                <input id="exp-cost" type="range" min="0" max="2" step="0.05" value="0">
+                <p class="exp-hint">Günstige ETFs: 0,1–0,3 %. Fonds mit Ausgabeaufschlag oft 1,5 % und mehr.</p>
+              </div>
+              <div class="exp-field">
+                <label for="exp-lump">Einmalbetrag zum Start</label><output id="exp-lump-out" for="exp-lump">0 €</output>
+                <input id="exp-lump" type="range" min="0" max="10000" step="250" value="0">
+                <p class="exp-hint">Zum Beispiel Geldgeschenke zur Geburt oder Taufe.</p>
+              </div>
+              <div class="exp-field">
+                <label for="exp-dyn">Sparrate jährlich erhöhen um</label><output id="exp-dyn-out" for="exp-dyn">0 %</output>
+                <input id="exp-dyn" type="range" min="0" max="10" step="1" value="0">
+              </div>
+              <label class="switch switch-small">
+                <input type="checkbox" id="exp-infl">
+                <span class="switch-ui" aria-hidden="true"></span>
+                <span class="switch-text">Inflation herausrechnen<small>Ergebnis in heutiger Kaufkraft (2 % Inflation pro Jahr)</small></span>
+              </label>
+              <button class="exp-reset" type="button" id="exp-reset">Auf Standardwerte zurücksetzen</button>
+            </div>
+          </details>
         </div>
       </div>
 
       <div class="calc-result d1" data-reveal="pop">
         <div class="result-head">
-          <p class="small">Depotwert mit 18 Jahren</p>
+          <p class="small" id="fv18-label">Depotwert mit 18 Jahren</p>
           <p class="calc-big" aria-live="polite"><span id="fv18">8.730</span> €</p>
           <p class="multiplier" id="multi">aus 5.400 € eingezahlt</p>
         </div>
@@ -252,7 +286,7 @@
             <p class="calc-mid" aria-live="polite"><span id="fv67">95.000</span> €</p>
           </div>
         </div>
-        <p class="disclaimer">Beispielrechnung mit angenommenen 5 % Rendite pro Jahr, ohne Kosten und Steuern. Aktienkurse schwanken, Verluste sind möglich. Keine Anlageberatung.</p>
+        <p class="disclaimer"><span id="assume">Beispielrechnung mit angenommenen 5,0 % Rendite pro Jahr, ohne Kosten und Steuern.</span> Aktienkurse schwanken, Verluste sind möglich. Keine Anlageberatung.</p>
       </div>
     </div>
   </section>

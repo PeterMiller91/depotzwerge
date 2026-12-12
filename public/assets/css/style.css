@@ -529,3 +529,35 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--red); cursor:
 @media (min-width: 960px) {
   .hero h1 { font-size: clamp(40px, 3.9vw, 54px); }
 }
+
+/* ---------- Rechner: Expertenmodus ---------- */
+.expert { margin-top: 18px; border-top: 2px dashed #CFE3D7; padding-top: 14px; }
+.expert summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  font-weight: 800; font-size: 16px; min-height: 44px;
+}
+.expert summary::-webkit-details-marker { display: none; }
+.expert summary span { flex: 1; line-height: 1.3; }
+.expert summary small { display: block; font-weight: 600; font-size: 13px; color: var(--muted); }
+.expert summary::after {
+  content: ""; width: 10px; height: 10px; border-right: 3px solid var(--green); border-bottom: 3px solid var(--green);
+  transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .3s var(--ease-spring);
+}
+.expert[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+.expert-icon {
+  flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: var(--green);
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round;
+}
+.expert-icon circle { fill: var(--green); }
+.expert-body { padding-top: 10px; display: grid; gap: 14px; }
+.expert[open] .expert-body { animation: fade-down .35s var(--ease-out); }
+.exp-field { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; }
+.exp-field label { font-weight: 700; font-size: 15px; }
+.exp-field output { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 20px; color: var(--green); font-variant-numeric: tabular-nums; }
+.exp-field input[type=range] { grid-column: 1 / -1; margin: 2px 0 0; accent-color: var(--green); }
+.exp-hint { grid-column: 1 / -1; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.switch-small { margin-top: 4px; }
+.exp-reset {
+  justify-self: start; font: inherit; font-size: 14px; font-weight: 800; color: var(--green);
+  background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}

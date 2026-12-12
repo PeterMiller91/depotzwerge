@@ -94,28 +94,55 @@
       node.classList.remove('bump'); void node.offsetWidth; node.classList.add('bump');
     };
 
-    // Monatlich simulieren: Einzahlung + ggf. Staat, Verzinsung mit 5 % p. a.
-    var simulate = function (m, startAge, withState) {
-      var r = RATE / 12, bal = 0, paid = 0, state = 0, years = [];
+    // Expertenmodus-Felder
+    var ex = {
+      rate: $('exp-rate'), cost: $('exp-cost'), lump: $('exp-lump'), dyn: $('exp-dyn'), infl: $('exp-infl')
+    };
+    var exOut = { rate: $('exp-rate-out'), cost: $('exp-cost-out'), lump: $('exp-lump-out'), dyn: $('exp-dyn-out') };
+    var defaults = { rate: '5', cost: '0', lump: '0', dyn: '0' };
+    var de = function (x, d) { return x.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+    var INFL = 0.02;
+
+    // Monatlich simulieren: Einzahlung (+ Dynamik), Einmalbetrag, ggf. Staat, Verzinsung nach Kosten
+    var simulate = function (o) {
+      var r = (o.rate - o.cost) / 12, bal = 0, paid = 0, state = 0, years = [];
       for (var month = 0; month < 216; month++) {
         var age = month / 12;
         bal *= 1 + r;
-        if (age >= startAge) { bal += m; paid += m; }
-        if (withState && age >= 6) { bal += STATE; state += STATE; }
-        if ((month + 1) % 12 === 0) years.push({ total: bal, paid: paid, state: state });
+        if (month === o.start * 12 && o.lump > 0) { bal += o.lump; paid += o.lump; }
+        if (age >= o.start) {
+          var rate = o.m * Math.pow(1 + o.dyn, Math.floor(age - o.start));
+          bal += rate; paid += rate;
+        }
+        if (o.withState && age >= 6) { bal += STATE; state += STATE; }
+        if ((month + 1) % 12 === 0) {
+          var f = o.infl ? Math.pow(1 + INFL, (month + 1) / 12) : 1;
+          years.push({ total: bal / f, paid: paid / f, state: state / f });
+        }
       }
       return years;
     };
 
     var calc = function (animate) {
       var m = Number(range.value);
-      var withState = fsr.checked;
-      var years = simulate(m, start, withState);
+      var o = {
+        m: m, start: start, withState: fsr.checked,
+        rate: Number(ex.rate.value) / 100, cost: Number(ex.cost.value) / 100,
+        lump: Number(ex.lump.value), dyn: Number(ex.dyn.value) / 100, infl: ex.infl.checked
+      };
+      exOut.rate.textContent = de(o.rate * 100, 1) + ' %';
+      exOut.cost.textContent = de(o.cost * 100, 2) + ' %';
+      exOut.lump.textContent = fmt(o.lump) + ' €';
+      exOut.dyn.textContent = fmt(o.dyn * 100) + ' %';
+
+      var years = simulate(o);
       var end = years[17];
+      var net = o.rate - o.cost;
+      var growth67 = Math.pow(1 + net, 67 - 18) / (o.infl ? Math.pow(1 + INFL, 67 - 18) : 1);
       var v = {
         fv18: end.total, paid: end.paid, state: end.state,
         gain: end.total - end.paid - end.state,
-        fv67: end.total * Math.pow(1 + RATE, 67 - 18)
+        fv67: end.total * growth67
       };
       out.textContent = fmt(m) + ' €';
       Object.keys(v).forEach(function (k) { tween(nums[k], last[k], v[k], animate ? 600 : 1400); });
@@ -123,24 +150,37 @@
       multi.innerHTML = '';
       multi.appendChild(document.createTextNode('aus ' + fmt(own) + ' € eingezahlt – das '));
       var strong = document.createElement('strong');
-      strong.textContent = (v.fv18 / own).toLocaleString('de-DE', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '-fache';
+      strong.textContent = de(own > 0 ? v.fv18 / own : 0, 1) + '-fache';
       multi.appendChild(strong);
-      legendState.hidden = !withState;
+      legendState.hidden = !o.withState;
+      $('fv18-label').textContent = o.infl ? 'Depotwert mit 18 Jahren (in heutiger Kaufkraft)' : 'Depotwert mit 18 Jahren';
+      $('assume').textContent = 'Beispielrechnung mit angenommenen ' + de(o.rate * 100, 1) + ' % Rendite pro Jahr, ' +
+        (o.cost > 0 ? de(o.cost * 100, 2) + ' % Kosten pro Jahr' : 'ohne Kosten') +
+        (o.infl ? ', abzüglich 2 % Inflation' : '') + ', ohne Steuern.';
 
-      var max = end.total;
+      var max = Math.max(end.total, 1);
       years.forEach(function (yr, i) {
         var c = cols[i];
         var g = Math.max(yr.total - yr.paid - yr.state, 0);
-        c.stack.style.height = (yr.total / max * 100) + '%';
-        var tot = yr.total || 1;
-        c.segs.paid.style.height = (yr.paid / tot * 100) + '%';
+        var tot = Math.max(yr.paid + yr.state + g, 1);
+        c.stack.style.height = (Math.max(yr.total, 0) / max * 100) + '%';
+        c.segs.paid.style.height = (Math.min(yr.paid, yr.total) / tot * 100) + '%';
         c.segs.state.style.height = (yr.state / tot * 100) + '%';
         c.segs.gain.style.height = (g / tot * 100) + '%';
       });
       last = v;
-      // Schnellwahl-Buttons markieren
       each(presets, function (p) { p.setAttribute('aria-pressed', Number(p.getAttribute('data-amount')) === m ? 'true' : 'false'); });
     };
+
+    ['rate', 'cost', 'lump', 'dyn'].forEach(function (k) {
+      ex[k].addEventListener('input', function () { calc(true); });
+    });
+    ex.infl.addEventListener('change', function () { calc(true); bump(nums.fv18.parentNode); bump(nums.fv67.parentNode); });
+    $('exp-reset').addEventListener('click', function () {
+      Object.keys(defaults).forEach(function (k) { ex[k].value = defaults[k]; });
+      ex.infl.checked = false;
+      calc(true); bump(nums.fv18.parentNode);
+    });
 
     var setAmount = function (val) {
       var min = Number(range.min), max = Number(range.max);
