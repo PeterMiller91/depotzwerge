@@ -75,7 +75,7 @@ cd ~/depotzwerge && git pull
    `{{ doubleoptin }}` enthalten → **Vorlagen-ID** notieren.
 3. API-Schlüssel erzeugen: *Einstellungen › SMTP & API › API-Schlüssel*.
 4. In `config/config.php` eintragen und `'mode' => 'brevo'` setzen.
-5. In Brevo eine Automation „Kontakt zur Liste hinzugefügt“ → Guide-PDF verschicken.
+5. In Brevo eine Automation „Kontakt zur Liste hinzugefügt“ → Startplan-PDF verschicken.
 
 Solange `'mode' => 'file'` gesetzt ist, landen Anmeldungen nur zum Testen in `data/subscribers.csv`
 (**ohne** Bestätigung – nicht für echte Newsletter verwenden). Fehler stehen in `data/error.log`.
@@ -94,4 +94,4 @@ Dann <http://localhost:8000> öffnen. (`.htaccess` wird dabei nicht ausgewertet.
 - [ ] `[DEIN NAME]` im FAQ (`public/index.html`) ersetzen
 - [ ] Förderdetails zu Altersvorsorgedepot und Frühstart-Rente mit dem verabschiedeten Gesetz abgleichen
 - [ ] Brevo einrichten und eine Testanmeldung durchspielen
-- [ ] Guide-PDF erstellen
+- [ ] Startplan-PDF erstellen (Inhalte siehe Guide-Box auf der Startseite)
