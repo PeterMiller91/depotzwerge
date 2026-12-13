@@ -148,7 +148,7 @@
       Object.keys(v).forEach(function (k) { tween(nums[k], last[k], v[k], animate ? 600 : 1400); });
       var own = v.paid + v.state;
       multi.innerHTML = '';
-      multi.appendChild(document.createTextNode('aus ' + fmt(own) + ' € eingezahlt – das '));
+      multi.appendChild(document.createTextNode('aus ' + fmt(own) + ' € eingezahlt, das '));
       var strong = document.createElement('strong');
       strong.textContent = de(own > 0 ? v.fv18 / own : 0, 1) + '-fache';
       multi.appendChild(strong);
@@ -364,19 +364,19 @@
       $('quiz-title').textContent = {
         kind: 'Euer Weg: ein Kinderdepot auf den Namen eures Kindes',
         eltern: 'Euer Weg: ein eigenes Depot, reserviert für euer Kind',
-        offen: 'Euer Weg: ein Kinderdepot – die Namensfrage klärt der Startplan'
+        offen: 'Euer Weg: ein Kinderdepot. Auf wessen Namen, klärt der Startplan'
       }[ziel];
       var pts = $('quiz-points'); pts.innerHTML = '';
       pts.appendChild(li('Ein Sparplan mit ' + fmt(m) + ' € im Monat auf einen weltweiten, günstigen ETF.'));
       pts.appendChild(li({
-        0: 'Ihr startet früh – perfekt: Euer Kind hat 18 Jahre Zeit, in denen das Geld wachsen kann.',
-        4: 'Bis zum 18. Geburtstag sind es noch rund 14 Jahre – genug Zeit für den Zinseszins.',
+        0: 'Ihr startet früh. Euer Kind hat 18 Jahre, in denen das Geld wachsen kann.',
+        4: 'Bis zum 18. Geburtstag sind es noch rund 14 Jahre. Das reicht, damit der Zinseszins spürbar wird.',
         9: 'Bis 18 sind es noch rund 9 Jahre. Tipp: Lasst das Geld ruhig länger liegen oder erhöht die Sparrate später.',
-        14: 'Bis 18 sind es nur noch wenige Jahre. Plant ruhig länger, etwa für Studium oder erste Wohnung – und schichtet kurz vor dem Ziel in sichere Anlagen um.'
+        14: 'Bis 18 sind es nur noch wenige Jahre. Plant ruhig länger, etwa für Studium oder erste Wohnung, und schichtet kurz vor dem Ziel in sichere Anlagen um.'
       }[age]));
       if (age <= 9) pts.appendChild(li(age < 6 ? 'Ab dem 6. Geburtstag soll der Staat 10 € im Monat dazulegen (Frühstart-Rente, geplant).' : 'Der Staat plant zusätzlich 10 € im Monat bis zum 18. Geburtstag (Frühstart-Rente, geplant).'));
       pts.appendChild(li({
-        kind: 'Das Geld gehört dann eurem Kind – oft steuerlich günstig. Was ihr beachten solltet, steht im Startplan.',
+        kind: 'Das Geld gehört dann eurem Kind. Das ist steuerlich oft günstig. Was ihr beachten solltet, steht im Startplan.',
         eltern: 'Ihr bleibt flexibel und entscheidet später gemeinsam mit eurem Kind. Was das für Steuern bedeutet, steht im Startplan.',
         offen: 'Beide Wege sind gut. Im Startplan vergleichen wir sie auf einer Seite.'
       }[ziel]));
@@ -409,7 +409,7 @@
       var n = 0; each(kcBoxes, function (b) { if (b.checked) n++; });
       var lvl = n === 5 ? 3 : n >= 3 ? 2 : n > 0 ? 1 : 0;
       verdict.setAttribute('data-level', String(lvl));
-      $('kc-title').textContent = ['Klickt an, was zutrifft', n + ' von 5 – lieber Finger weg', n + ' von 5 – genauer hinschauen', '5 von 5 – grünes Licht!'][lvl];
+      $('kc-title').textContent = ['Klickt an, was zutrifft', n + ' von 5: lieber einen anderen Anbieter suchen', n + ' von 5: genauer hinschauen', '5 von 5: günstiger Anbieter'][lvl];
       $('kc-text').textContent = [
         'Bei 5 von 5 Häkchen habt ihr einen günstigen Anbieter gefunden.',
         'Hier gehen über die Jahre schnell tausende Euro verloren. Vergleicht lieber noch einen anderen Anbieter.',
@@ -426,7 +426,7 @@
   if (omaName) {
     var omaText = function () {
       var n = omaName.value.trim() || 'unser Kind';
-      return 'Liebe Oma, lieber Opa,\nwir haben für ' + n + ' ein kleines Depot angelegt – ein Polster für den großen Start ins Leben: Führerschein, Ausbildung, erste eigene Wohnung.\n\n' +
+      return 'Liebe Oma, lieber Opa,\nwir haben für ' + n + ' ein Depot angelegt. Das Geld ist für später, etwa für die Ausbildung oder die erste eigene Wohnung.\n\n' +
         'Wenn ihr zum Geburtstag oder zu Weihnachten etwas schenken möchtet: Ein Beitrag fürs Depot wächst über die Jahre mit.\n\nWie das funktioniert, steht hier: https://depotzwerge.de/?ref=oma';
     };
     var renderOma = function () {
@@ -439,8 +439,8 @@
     $('oma-wa').addEventListener('click', function () { track('share_whatsapp'); });
     $('oma-copy').addEventListener('click', function () {
       var t = omaText(), msg = $('oma-msg');
-      var done = function () { msg.textContent = 'Kopiert! Jetzt einfach in WhatsApp, Signal oder eine E-Mail einfügen.'; track('share_copy'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { msg.textContent = 'Kopieren hat nicht geklappt – markiert den Text oben einfach von Hand.'; });
+      var done = function () { msg.textContent = 'Kopiert. Jetzt in WhatsApp, Signal oder eine E-Mail einfügen.'; track('share_copy'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { msg.textContent = 'Kopieren hat nicht geklappt. Markiert den Text oben einfach von Hand.'; });
       else msg.textContent = 'Markiert den Text oben und kopiert ihn von Hand.';
     });
   }
