@@ -15,9 +15,9 @@
   <meta property="og:image" content="https://depotzwerge.de/assets/img/zwerge.svg">
   <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
-  <script src="assets/js/boot.js?v=6"></script>
-  <script src="assets/js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script src="assets/js/boot.js?v=7"></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -29,7 +29,8 @@
       <a href="#avd">Altersvorsorgedepot</a>
       <a href="#rechner">Rechner</a>
       <a href="#schritte">So geht's</a>
-      <a href="#faq">FAQ</a>
+      <a href="#quiz">Quiz</a>
+      <a href="ratgeber/">Ratgeber</a>
     </nav>
     <a class="btn btn-green" href="#guide">Startplan holen</a>
   </div>
@@ -135,13 +136,14 @@
       </div>
       <div class="hero-text">
         <span class="badge">Neu ab 2027: Frühstart&#8209;Rente für jedes Kind</span>
-        <h1>Das Altersvorsorgedepot kommt 2027. <span>Euer Kind kann heute starten.</span></h1>
+        <h1 data-ab-b="Jedes Jahr Warten kostet euer Kind rund 700 €. &lt;span&gt;Startet heute.&lt;/span&gt;">Das Altersvorsorgedepot kommt 2027. <span>Euer Kind kann heute starten.</span></h1>
         <p class="lead">Mit unserem kostenlosen <strong>Kinderdepot-Startplan</strong> legt ihr in 20 Minuten ein kleines Polster für den großen Start eures Kindes an – ganz ohne Vorwissen. Schon 25 € im Monat ab der Geburt können bis zum 18. Geburtstag rund 8.700 € werden.<a class="fn" href="#fussnote">*</a></p>
         <form class="signup" action="api/subscribe.php" method="post" data-signup>
           <label class="sr-only" for="mail-hero">Eure E-Mail-Adresse</label>
           <input id="mail-hero" type="email" name="email" placeholder="Eure E-Mail-Adresse" autocomplete="email" inputmode="email" required>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="source" value="hero">
+          <input type="hidden" name="variant" value="">
+            <input type="hidden" name="source" value="hero">
           <button class="btn btn-red btn-shine" type="submit">Startplan kostenlos holen</button>
           <p class="signup-msg" role="status" aria-live="polite"></p>
         </form>
@@ -167,6 +169,7 @@
         <h2>Drei Wege, für euer Kind vorzusorgen</h2>
         <p class="lead">Ab 2027 will der Staat das Sparen fürs Alter neu regeln. Das klingt kompliziert – ist es aber nicht. Für Familien gibt es drei Wege, und einen davon könnt ihr schon heute gehen.</p>
       </div>
+      <p class="countdown" id="countdown" data-date="" hidden>Noch <strong id="countdown-days">0</strong> Tage bis zum geplanten Start der Förderung</p>
       <div class="cards">
         <article class="card" data-reveal>
           <div class="icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
@@ -297,17 +300,117 @@
           </div>
         </div>
         <p class="disclaimer"><span id="assume">Beispielrechnung mit angenommenen 5,0 % Rendite pro Jahr, ohne Kosten und Steuern.</span> Aktienkurse schwanken, Verluste sind möglich. Keine Anlageberatung.</p>
+
+        <div class="result-mail" id="result-mail">
+          <p class="result-mail-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Ergebnis für euer Kind per E-Mail – plus Startplan</p>
+          <form class="signup signup-row" action="api/subscribe.php" method="post" data-signup data-calc>
+            <label class="sr-only" for="mail-calc">Eure E-Mail-Adresse</label>
+            <input id="mail-calc" type="email" name="email" placeholder="Eure E-Mail-Adresse" autocomplete="email" inputmode="email" required>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="variant" value="">
+            <input type="hidden" name="source" value="rechner">
+            <input type="hidden" name="betrag" value="">
+            <input type="hidden" name="start" value="">
+            <input type="hidden" name="ergebnis18" value="">
+            <button class="btn btn-red" type="submit">Ergebnis schicken</button>
+            <p class="signup-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Schritte -->
+  <!-- Quiz -->
+  <section id="quiz" class="section quiz-section">
+    <div class="wrap">
+      <div class="section-head center-head" data-reveal>
+        <p class="eyebrow">In 30 Sekunden</p>
+        <h2>Welcher Weg passt zu eurer Familie?</h2>
+        <p class="lead">Drei kurze Fragen – und ihr wisst, wie ihr am besten startet.</p>
+      </div>
+      <div class="quiz card" data-reveal>
+        <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+        <div class="quiz-step" data-q="alter">
+          <p class="quiz-count">Frage 1 von 3</p>
+          <h3>Wie alt ist euer Kind?</h3>
+          <div class="quiz-options">
+            <button type="button" data-v="0">Unterwegs oder unter 3 Jahre</button>
+            <button type="button" data-v="4">3 bis 5 Jahre</button>
+            <button type="button" data-v="9">6 bis 12 Jahre</button>
+            <button type="button" data-v="14">13 Jahre oder älter</button>
+          </div>
+        </div>
+        <div class="quiz-step" data-q="betrag" hidden>
+          <p class="quiz-count">Frage 2 von 3</p>
+          <h3>Wie viel könnt ihr im Monat zur Seite legen?</h3>
+          <div class="quiz-options">
+            <button type="button" data-v="10">Etwa 10 €</button>
+            <button type="button" data-v="25">Etwa 25 €</button>
+            <button type="button" data-v="50">Etwa 50 €</button>
+            <button type="button" data-v="100">100 € oder mehr</button>
+          </div>
+        </div>
+        <div class="quiz-step" data-q="ziel" hidden>
+          <p class="quiz-count">Frage 3 von 3</p>
+          <h3>Was ist euch wichtiger?</h3>
+          <div class="quiz-options">
+            <button type="button" data-v="kind">Das Geld soll ganz unserem Kind gehören</button>
+            <button type="button" data-v="eltern">Wir wollen flexibel bleiben</button>
+            <button type="button" data-v="offen">Wissen wir noch nicht</button>
+          </div>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <p class="quiz-count">Euer Ergebnis</p>
+          <h3 id="quiz-title">Euer Weg</h3>
+          <ul class="quiz-points" id="quiz-points"></ul>
+          <p class="quiz-value">Bis zum 18. Geburtstag können daraus rund <strong id="quiz-sum">0 €</strong> werden.<a class="fn" href="#fussnote">*</a></p>
+          <form class="signup signup-row" action="api/subscribe.php" method="post" data-signup data-quiz>
+            <label class="sr-only" for="mail-quiz">Eure E-Mail-Adresse</label>
+            <input id="mail-quiz" type="email" name="email" placeholder="Eure E-Mail-Adresse" autocomplete="email" inputmode="email" required>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="variant" value="">
+            <input type="hidden" name="source" value="quiz">
+            <input type="hidden" name="weg" value="">
+            <input type="hidden" name="betrag" value="">
+            <input type="hidden" name="ergebnis18" value="">
+            <button class="btn btn-red" type="submit">Plan + Startplan schicken</button>
+            <p class="signup-msg" role="status" aria-live="polite"></p>
+          </form>
+          <button type="button" class="quiz-again" id="quiz-again">Noch einmal starten</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="schritte" class="section">
     <div class="wrap steps">
       <h2 data-reveal>So einfach geht’s – heute Abend erledigt</h2>
       <div class="step" data-reveal><div class="step-num step-1">1</div><h3>Startplan holen <span class="time">2 Min.</span></h3><p>E-Mail eintragen, kurz bestätigen, fertig. Der Startplan ist sofort in eurem Postfach.</p></div>
       <div class="step d1" data-reveal><div class="step-num step-2">2</div><h3>Depot anlegen <span class="time">20 Min.</span></h3><p>Ihr braucht nur eure Ausweise, die Geburtsurkunde und die Steuer-ID eures Kindes – die kam kurz nach der Geburt per Post. Unsere Checkliste zeigt, worauf ihr achten solltet.</p></div>
       <div class="step d2" data-reveal><div class="step-num step-3">3</div><h3>Sparplan starten <span class="time">5 Min.</span></h3><p>Betrag festlegen, einen ETF auswählen (wir zeigen euch, welche Art passt) und bestätigen. Ab dann spart ihr jeden Monat automatisch – ohne daran denken zu müssen.</p></div>
+    </div>
+  </section>
+
+  <!-- Kosten-Check -->
+  <section id="kosten-check" class="section kc-section">
+    <div class="wrap kc-wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Anbieter-Check</p>
+        <h2>Ist euer Wunsch-Anbieter günstig genug?</h2>
+        <p class="lead">Kosten sind der heimliche Dieb im Depot. Klickt an, was auf euren Anbieter zutrifft – die Antworten findet ihr im Preisverzeichnis.</p>
+      </div>
+      <div class="kc card" data-reveal>
+        <label class="kc-item"><input type="checkbox" data-kc><span class="kc-box"></span><span><strong>Das Depot kostet 0 € im Jahr</strong><small>Keine Depot- oder Kontoführungsgebühr</small></span></label>
+        <label class="kc-item"><input type="checkbox" data-kc><span class="kc-box"></span><span><strong>Sparpläne sind kostenlos</strong><small>Keine Gebühr pro Ausführung – sonst fressen 1,50 € bei 25 € schon 6 %</small></span></label>
+        <label class="kc-item"><input type="checkbox" data-kc><span class="kc-box"></span><span><strong>Der ETF kostet höchstens 0,3 % im Jahr</strong><small>Steht als „laufende Kosten“ oder „TER“ im Datenblatt</small></span></label>
+        <label class="kc-item"><input type="checkbox" data-kc><span class="kc-box"></span><span><strong>Kein Ausgabeaufschlag</strong><small>Bei Bank-Fonds sind 3–5 % pro Einzahlung leider üblich</small></span></label>
+        <label class="kc-item"><input type="checkbox" data-kc><span class="kc-box"></span><span><strong>Umzug oder Übertrag ist kostenlos</strong><small>Wichtig, falls ihr später wechseln wollt</small></span></label>
+        <div class="kc-verdict" id="kc-verdict" data-level="0">
+          <span class="kc-light" aria-hidden="true"></span>
+          <p><strong id="kc-title">Klickt an, was zutrifft</strong><span id="kc-text">Bei 5 von 5 Häkchen habt ihr einen günstigen Anbieter gefunden.</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -337,6 +440,7 @@
             <label class="sr-only" for="mail-guide">Eure E-Mail-Adresse</label>
             <input id="mail-guide" type="email" name="email" placeholder="Eure E-Mail-Adresse" autocomplete="email" inputmode="email" required>
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="variant" value="">
             <input type="hidden" name="source" value="guide">
             <button class="btn btn-gold btn-shine" type="submit">Ja, schickt uns den Startplan</button>
             <p class="signup-msg" role="status" aria-live="polite"></p>
@@ -349,6 +453,55 @@
   </section>
 
   <!-- FAQ -->
+  <!-- Über uns + Vertrauen -->
+  <section id="ueber-uns" class="section about-section">
+    <div class="wrap about">
+      <div class="about-photo" data-reveal>
+        <!-- Ersetze das Platzhalter-Bild durch dein Foto: assets/img/team.jpg (quadratisch, mind. 600 × 600 px) -->
+        <img src="assets/img/team-platzhalter.svg" width="320" height="320" alt="[DEIN NAME] von den Depotzwergen">
+      </div>
+      <div class="about-text" data-reveal>
+        <p class="eyebrow">Wer hinter den Depotzwergen steckt</p>
+        <h2>Hallo, ich bin [DEIN NAME].</h2>
+        <p class="lead">[2–3 Sätze in deinen Worten: wer du bist, ob du selbst Kinder hast, und warum du Depotzwerge gestartet hast. Zum Beispiel: „Als unsere Tochter geboren wurde, wollte ich ihr ein kleines Polster anlegen – und habe gemerkt, wie kompliziert das erklärt wird. Das wollte ich ändern.“]</p>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Startplan kostenlos – ohne Verkaufsgespräch</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Keine Cookies, kein Tracking durch Dritte</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Server in Deutschland</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ehrlich zu Chancen und Risiken</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Erfahrungen von Eltern: Nur ECHTE Zitate mit Einverständnis einfügen, dann "hidden" entfernen.
+    <div class="wrap">
+      <div class="voices" hidden>
+        <figure class="voice card"><blockquote>„Zitat der Familie“</blockquote><figcaption>Vorname, Kind 2 Jahre</figcaption></figure>
+      </div>
+    </div>
+    -->
+  </section>
+
+  <!-- Oma-Link -->
+  <section id="oma" class="section oma-section">
+    <div class="wrap oma">
+      <div class="oma-text" data-reveal>
+        <p class="eyebrow">Oma &amp; Opa mit ins Boot holen</p>
+        <h2>Statt noch mehr Spielzeug: ein Geschenk, das mitwächst</h2>
+        <p class="lead">Großeltern fragen oft, was sie schenken können. Schickt ihnen mit einem Klick diese Nachricht. 500 € zur Geburt können bis zum 18. Geburtstag rund 1.200 € werden.<a class="fn" href="#fussnote">*</a></p>
+      </div>
+      <div class="oma-card card" data-reveal>
+        <label class="oma-label" for="oma-name">Wie heißt euer Kind?</label>
+        <input class="oma-input" id="oma-name" type="text" maxlength="30" placeholder="z. B. Mia" autocomplete="off">
+        <div class="oma-bubble" id="oma-text" aria-live="polite"></div>
+        <div class="oma-actions">
+          <a class="btn btn-green btn-wa" id="oma-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg>Per WhatsApp senden</a>
+          <button class="btn btn-outline" type="button" id="oma-copy">Text kopieren</button>
+        </div>
+        <p class="small" id="oma-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="faq">
     <h2 class="center" data-reveal>Fragen, die sich viele Eltern stellen</h2>
     <div class="faq-list" data-reveal>
@@ -357,12 +510,34 @@
       <details><summary>Wir haben keine Ahnung von der Börse. Ist das schlimm?</summary><p>Gar nicht. Ihr müsst keine Aktien aussuchen und nichts beobachten. Ein einziger ETF reicht – ein Korb mit Anteilen an vielen Firmen auf der ganzen Welt. Der Startplan erklärt alles in einfachen Worten.</p></details>
       <details><summary>Und wenn die Börse abstürzt?</summary><p>Dann ist das Depot eine Zeit lang weniger wert – das kann passieren, auch deutlich. Euer Kind hat aber viele Jahre Zeit. In der Vergangenheit haben sich weltweite ETFs nach solchen Einbrüchen meist wieder erholt. Eine Garantie gibt es trotzdem nicht. Legt deshalb nur Geld an, das ihr nicht bald braucht.</p></details>
       <details><summary>Auf wessen Namen sollen wir das Depot anlegen?</summary><p>Ihr könnt es auf euer Kind oder auf euch anlegen. Beides hat Vor- und Nachteile – zum Beispiel bei Steuern, beim BAföG und bei der Frage, wer mit 18 über das Geld entscheidet. Im Startplan vergleichen wir beide Wege auf einer Seite.</p></details>
-      <details><summary>Wer steckt hinter Depotzwerge – und was verdient ihr daran?</summary><p>[DEIN NAME] – [kurz: wer du bist und warum du Depotzwerge machst]. Der Startplan ist kostenlos. [Falls du Partnerlinks nutzt, hier offen sagen: „Wenn ihr über einen unserer Links ein Depot eröffnet, bekommen wir eventuell eine Provision. Für euch ändert sich nichts am Preis.“]</p></details>
+      <details><summary>Wer steckt hinter Depotzwerge – und was verdient ihr daran?</summary><p>Wer wir sind, lest ihr <a href="#ueber-uns">weiter oben</a>. Der Startplan ist kostenlos. [Falls du Partnerlinks nutzt, hier offen sagen: „Wenn ihr über einen unserer Links ein Depot eröffnet, bekommen wir eventuell eine Provision. Für euch ändert sich nichts am Preis.“]</p></details>
     </div>
     <p class="small footnote" id="fussnote">* Beispielrechnung mit angenommenen 5 % Rendite pro Jahr, ohne Kosten, Steuern und Inflation. Wertentwicklungen sind nicht garantiert, Verluste sind möglich. Keine Anlageberatung.</p>
   </section>
 
+  <!-- Ratgeber -->
+  <section class="section rat-section" aria-labelledby="rat-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Ratgeber</p>
+        <h2 id="rat-h">Mehr wissen in 5 Minuten</h2>
+      </div>
+      <div class="cards rat-cards">
+        <a class="card rat-card" href="ratgeber/fruehstart-rente.html" data-reveal><span class="rat-tag">Förderung</span><h3>Frühstart-Rente: Was Eltern jetzt wissen sollten</h3><p>10 € im Monat vom Staat – was geplant ist und was ihr heute schon tun könnt.</p><span class="rat-more">Weiterlesen →</span></a>
+        <a class="card rat-card d1" href="ratgeber/kinderdepot-oder-sparbuch.html" data-reveal><span class="rat-tag">Vergleich</span><h3>Kinderdepot oder Sparbuch?</h3><p>Warum das Sparbuch es schwer hat – und wann es trotzdem passt.</p><span class="rat-more">Weiterlesen →</span></a>
+        <a class="card rat-card d2" href="ratgeber/depot-auf-kind-oder-eltern.html" data-reveal><span class="rat-tag">Namensfrage</span><h3>Depot auf das Kind oder auf euch?</h3><p>Steuern, BAföG und der 18. Geburtstag – der Vergleich auf einen Blick.</p><span class="rat-more">Weiterlesen →</span></a>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<!-- Hinweis nach Rechner-Nutzung -->
+<div class="nudge" id="nudge" role="dialog" aria-label="Ergebnis per E-Mail" hidden>
+  <button class="nudge-close" type="button" id="nudge-close" aria-label="Schließen">×</button>
+  <p><strong>Sollen wir euch das Ergebnis schicken?</strong> Mit eurer Zahl und dem Startplan – kostenlos.</p>
+  <a class="btn btn-red" href="#result-mail" id="nudge-go">Ja, Ergebnis schicken</a>
+</div>
 
 <!-- Fester Button unten auf dem Handy -->
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">

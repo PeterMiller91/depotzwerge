@@ -23,5 +23,12 @@ return [
 
     // --- Schutz vor Missbrauch ---
     // Max. Anmeldeversuche pro IP und Stunde
+    // Kontakt-Attribute (DZ_QUELLE, DZ_BETRAG, DZ_START, DZ_ERGEBNIS18, DZ_WEG, DZ_VARIANTE) an Brevo senden?
+    // Erst auf true setzen, wenn die Attribute in Brevo angelegt sind.
+    'brevo_attributes' => false,
+
+    // Schlüssel für die Statistik-Seite /api/stats.php?key=... (mind. 12 Zeichen, frei wählbar)
+    'stats_key' => '',
+
     'rate_limit_per_hour' => 5,
 ];

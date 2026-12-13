@@ -111,3 +111,23 @@ Dann <http://localhost:8000> öffnen. (`.htaccess` wird dabei nicht ausgewertet.
 - Liste „Depotzwerge Newsletter“ in Brevo anlegen → ID als `brevo_list_id` eintragen
 - Absender `hallo@depotzwerge.de` anlegen und Domain `depotzwerge.de` in Brevo verifizieren (DNS-Einträge bei netcup)
 - Wöchentlicher Newsletter: Ein geplanter Claude-Task legt jeden Donnerstag gegen 11:30 Uhr einen Entwurf an und schickt eine Testmail. Versenden tust du selbst in Brevo.
+
+## Conversion-Features
+
+| Feature | Wo | Was du tun musst |
+|---|---|---|
+| Statistik (cookiefrei, eigene) | `/api/stats.php?key=…` | In `config/config.php` einen `stats_key` (mind. 12 Zeichen) setzen |
+| A/B-Test Überschrift | Hero, Variante B im Attribut `data-ab-b` | Ergebnis in der Statistik ablesen (ab ca. 100 Anmeldungen je Variante) |
+| Rechner-Ergebnis per Mail | im Rechner unter dem Ergebnis | optional Brevo-Attribute anlegen (s. u.) |
+| Hinweis „Ergebnis schicken“ | erscheint 9 s nach Rechner-Nutzung, einmal pro Besuch | – |
+| Quiz „Welcher Weg passt?“ | `#quiz` | – |
+| Kosten-Check | `#kosten-check` | – |
+| Über uns | `#ueber-uns` | `[DEIN NAME]`, Text und Foto (`assets/img/team.jpg`) einsetzen |
+| Erfahrungen von Eltern | in `#ueber-uns` auskommentiert | nur echte Zitate mit Einverständnis einfügen |
+| Oma-Link (WhatsApp/Kopieren) | `#oma` | – |
+| Countdown | `#countdown` in `#avd`, ausgeblendet | sobald das Startdatum gesetzlich feststeht: `data-date="2027-01-01"` setzen |
+| Ratgeber | `/ratgeber/` (3 Artikel) | Inhalte regelmäßig aktualisieren |
+
+**Brevo-Attribute (optional):** Lege unter *Kontakte › Einstellungen › Kontaktattribute* an:
+`DZ_QUELLE` (Text), `DZ_BETRAG` (Zahl), `DZ_START` (Zahl), `DZ_ERGEBNIS18` (Zahl), `DZ_WEG` (Text), `DZ_VARIANTE` (Text).
+Dann in `config/config.php` `'brevo_attributes' => true` setzen. In Mails nutzbar z. B. als `{{ contact.DZ_ERGEBNIS18 }}`.

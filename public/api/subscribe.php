@@ -42,7 +42,7 @@ if (!is_file($configFile)) {
 }
 $config = require $configFile;
 
-$okMessage = 'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.';
+$okMessage = 'Fast geschafft! Bitte bestätigt eure E-Mail-Adresse über den Link in eurem Postfach.';
 
 // Spam-Schutz: Honeypot-Feld und zu schnelles Absenden still "akzeptieren"
 $honeypot = trim((string)($_POST['website'] ?? ''));
@@ -53,9 +53,19 @@ if ($honeypot !== '' || $elapsed < 1500) {
 
 $email = trim((string)($_POST['email'] ?? ''));
 if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(false, 'Bitte gib eine gültige E-Mail-Adresse ein.', 422);
+    respond(false, 'Bitte gebt eine gültige E-Mail-Adresse ein.', 422);
 }
 $source = preg_replace('/[^a-z0-9_-]/i', '', (string)($_POST['source'] ?? 'web')) ?: 'web';
+
+// Zusatzangaben aus Rechner, Quiz und A/B-Test (alle optional, streng gefiltert)
+$num = fn(string $k, int $max): ?int => (isset($_POST[$k]) && is_numeric($_POST[$k])) ? max(0, min($max, (int)$_POST[$k])) : null;
+$extra = [
+    'betrag' => $num('betrag', 100000),
+    'start' => $num('start', 18),
+    'ergebnis18' => $num('ergebnis18', 10000000),
+    'weg' => in_array($_POST['weg'] ?? '', ['kind', 'eltern', 'offen'], true) ? $_POST['weg'] : null,
+    'variante' => in_array($_POST['variant'] ?? '', ['A', 'B'], true) ? $_POST['variant'] : null,
+];
 
 // Rate-Limit pro IP (IP wird nur gehasht gespeichert)
 if (!is_dir($dataDir)) {
@@ -83,6 +93,17 @@ if ($mode === 'brevo') {
         'templateId' => (int)$config['brevo_doi_template_id'],
         'redirectionUrl' => (string)$config['redirect_url'],
     ];
+    // Kontakt-Attribute nur senden, wenn sie in Brevo angelegt sind (siehe README)
+    if (!empty($config['brevo_attributes'])) {
+        $attrs = ['DZ_QUELLE' => $source];
+        $map = ['betrag' => 'DZ_BETRAG', 'start' => 'DZ_START', 'ergebnis18' => 'DZ_ERGEBNIS18', 'weg' => 'DZ_WEG', 'variante' => 'DZ_VARIANTE'];
+        foreach ($map as $k => $attr) {
+            if ($extra[$k] !== null) {
+                $attrs[$attr] = $extra[$k];
+            }
+        }
+        $payload['attributes'] = $attrs;
+    }
     $ch = curl_init('https://api.brevo.com/v3/contacts/doubleOptinConfirmation');
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
@@ -101,6 +122,8 @@ if ($mode === 'brevo') {
     curl_close($ch);
 
     if ($status >= 200 && $status < 300) {
+        require_once __DIR__ . '/stats-lib.php';
+        dz_count($dataDir, 'signup_server', (string)($extra['variante'] ?? '-'));
         respond(true, $okMessage);
     }
     logError($dataDir, "Brevo HTTP $status $err " . substr((string)$body, 0, 500));
@@ -117,10 +140,12 @@ if (!$fh) {
 }
 flock($fh, LOCK_EX);
 if ($isNew) {
-    fputcsv($fh, ['datum', 'email', 'quelle'], ',', '"', '\\');
+    fputcsv($fh, ['datum', 'email', 'quelle', 'betrag', 'start', 'ergebnis18', 'weg', 'variante'], ',', '"', '\\');
 }
-fputcsv($fh, [date('c'), $email, $source], ',', '"', '\\');
+fputcsv($fh, [date('c'), $email, $source, $extra['betrag'], $extra['start'], $extra['ergebnis18'], $extra['weg'], $extra['variante']], ',', '"', '\\');
 flock($fh, LOCK_UN);
 fclose($fh);
 
+require_once __DIR__ . '/stats-lib.php';
+dz_count($dataDir, 'signup_server', (string)($extra['variante'] ?? '-'));
 respond(true, $okMessage);
